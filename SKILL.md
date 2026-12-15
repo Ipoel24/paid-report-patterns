@@ -1,10 +1,10 @@
 # Paid Report Patterns
 
-Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed di bugbounty.wiki dan dicek ke report aslinya. Sesi 1 pada 15 Des 2026 memperdalam tiga kelas awal access control, info disclosure, dan business logic sampai fondasinya 114 report berbayar plus 40 pembanding negatif, sumbernya lintas HackerOne, Bugcrowd, Google VRP, Microsoft, dan YesWeHack. Sesi 2 pada hari yang sama menambah tiga kelas baru satu satu dengan standar sama. Auth bypass 35 report berbayar dari 21 program dan 12 pembanding negatif. SSRF 36 report berbayar dari 17 program dan 13 pembanding negatif, isinya 7 report individual plus 6 kasus kebijakan program yang ditandai jelas. RCE 33 report berbayar dari 20 program dan 12 pembanding negatif. Fondasi total sekarang 218 report berbayar plus 77 pembanding negatif buat enam kelas. Kelas di luar enam ini belum dikerjakan dan tidak boleh dikarang isinya. Skill belum dipasang global.
+Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed di bugbounty.wiki dan dicek ke report aslinya. Sesi 1 pada 15 Des 2026 memperdalam tiga kelas awal access control, info disclosure, dan business logic sampai fondasinya 114 report berbayar plus 40 pembanding negatif, sumbernya lintas HackerOne, Bugcrowd, Google VRP, Microsoft, dan YesWeHack. Sesi 2 pada hari yang sama menambah tiga kelas baru satu satu dengan standar sama. Auth bypass 35 report berbayar dari 21 program dan 12 pembanding negatif. SSRF 36 report berbayar dari 17 program dan 13 pembanding negatif, isinya 7 report individual plus 6 kasus kebijakan program yang ditandai jelas. RCE 33 report berbayar dari 20 program dan 12 pembanding negatif. Sesi 3 pada hari yang sama menambah tiga kelas lagi dengan standar sama. SQL injection 36 report berbayar dan 12 pembanding negatif. XSS dan client side 39 report berbayar dan 12 pembanding negatif. File upload dan path traversal 35 report berbayar dan 11 pembanding negatif. Fondasi total sekarang 328 report berbayar plus 112 pembanding negatif buat sembilan kelas. Race condition dan crypto token jadi sesi 4 dan belum dikerjakan, isinya tidak boleh dikarang. Skill belum dipasang global.
 
 ## Kapan dipakai
 
-- Pakai saat kandidat hunt muncul dan kelasnya salah satu dari enam kelas di bawah. Baca file referensi kelas itu saja, jangan baca semuanya.
+- Pakai saat kandidat hunt muncul dan kelasnya salah satu dari sembilan kelas di bawah. Baca file referensi kelas itu saja, jangan baca semuanya.
 
 - Pakai saat menulis rebuttal triager. Kartu pola kuat menunjukkan bentuk bukti yang pernah dibayar untuk pola yang sama dan batas harga yang pernah diberikan.
 
@@ -25,6 +25,12 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 - SSRF ada di references/ssrf.md. Risetnya di references/riset-ssrf-berbayar-2026-12-15.md dan references/riset-ssrf-negatif-2026-12-15.md.
 
 - RCE ada di references/rce.md. Risetnya di references/riset-rce-berbayar-2026-12-15.md dan references/riset-rce-negatif-2026-12-15.md.
+
+- SQL injection ada di references/sql-injection.md. Risetnya di references/riset-sql-injection-berbayar-2026-12-15.md dan references/riset-sql-injection-negatif-2026-12-15.md.
+
+- XSS dan client side ada di references/xss-client-side.md. Risetnya di references/riset-xss-client-side-berbayar-2026-12-15.md dan references/riset-xss-client-side-negatif-2026-12-15.md.
+
+- File upload dan path traversal ada di references/file-upload-path-traversal.md. Risetnya di references/riset-file-upload-path-traversal-berbayar-2026-12-15.md dan references/riset-file-upload-path-traversal-negatif-2026-12-15.md.
 
 - Report yang menyentuh dua kelas dicatat di kelas utamanya saja dan silangnya disebut, tidak dobel hitung antar kelas.
 
