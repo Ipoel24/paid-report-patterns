@@ -1,6 +1,6 @@
 # Workflow versi 2 draf final untuk dites
 
-Workflow versi 2, penyempurnaan workflow awal.
+Workflow versi 2, penyempurnaan workflow awal. Recon sebelum inventaris permukaan mengikuti references/recon-mapping.md tahap 1 sampai 16, scope dan fee dulu, pasif sebelum aktif, prioritas permukaan diskor, snapshot dan catatan cakupan dikunci tiap sesi.
 
 ## Prinsip utama
 

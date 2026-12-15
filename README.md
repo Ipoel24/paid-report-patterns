@@ -14,7 +14,7 @@ Tiap kelas targetnya 30 sampai 50 report berbayar plus 10 sampai 15 pembanding n
 
 Mulai dari SKILL.md. File itu pintu masuknya, berisi kapan skill dipakai, urutan kerja, gerbang draf dan lampiran, dan peta referensi kelas. Buka file kelas di references hanya yang relevan dengan target, jangan baca semua 11 kelas tiap hunt. File riset berbayar dan negatif adalah bukti fondasi di belakang kartu pola, dibuka saat perlu memeriksa sumber atau contoh penolakan.
 
-Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Tools per tahap, batas rate, dan kebutuhan pasang ada di references/tools-hunter.md.
+Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Mapping recon 16 tahap, skor peluang bayar, urutan hari pertama Hermes, dan celah terbuka ada di references/recon-mapping.md. Tools per tahap, batas rate, dan kebutuhan pasang ada di references/tools-hunter.md.
 
 ## Pasang di Hermes
 
@@ -28,4 +28,4 @@ Sebaran platform bias HackerOne, Intigriti dan YesWeHack hampir nol terhitung ka
 
 Fee submit 0 dolar, tidak ada submit tanpa go ahead eksplisit per laporan, PoC wajib jalan di build atau instance asli, rebuttal triager terkuat ditulis dan dikalahkan bukti langsung sebelum draf, reproduksi latest stable resmi, provenance binary atau commit jelas, setup bisa diulang triager, dampak utuh bukan synthetic saja.
 
-Cek sebelum hunt pertama di Hermes: folder skill terbaca, SKILL.md dimuat, satu file referensi kelas bisa dibuka dari path relatif, tools P0 ada atau dicatat belum ada, scope tertulis dan fee submit 0 dolar terbukti, akun tes siap, file catatan cakupan dibuat. Satu saja gagal, perbaiki dulu sebelum hunt, jangan mulai dari scanner.
+Cek sebelum hunt pertama di Hermes: folder skill terbaca, SKILL.md dimuat, satu file referensi kelas dan references/recon-mapping.md bisa dibuka dari path relatif, tools P0 ada atau dicatat belum ada, scope tertulis dan fee submit 0 dolar terbukti, akun tes siap, file catatan cakupan dibuat. Satu saja gagal, perbaiki dulu sebelum hunt, jangan mulai dari scanner. Urutan hari pertama lengkap ada di references/recon-mapping.md bagian urutan pakai besok di Hermes, celah yang belum masuk ada di bagian celah terbuka file yang sama.

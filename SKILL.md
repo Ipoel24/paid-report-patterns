@@ -12,6 +12,8 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Pakai workflow di references/workflow-v2-draf-final.md saat merencanakan hunt mode dalam, charter, sel cakupan, matriks otorisasi dan state, variant, dan keputusan lanjut atau berhenti. references/workflow.md versi awalnya.
 
+- Pakai references/recon-mapping.md sebelum hunt dan saat memilih program. Isinya peta recon 16 tahap dari scope sampai catatan cakupan, skor peluang bayar lima faktor, setup akun, threat model, code review fuzzing property test, chaining, CVSS laporan dispute, waktu berhenti, memori hunt, urutan hari pertama Hermes, dan celah terbuka berurutan prioritas.
+
 - Pakai references/tools-hunter.md buat tools per tahap, batas rate aman, status tools VM, cek tools Hermes, dan kebutuhan non tools. Scope tertulis dan gerbang fee submit 0 dolar sebelum tool apa pun jalan.
 
 ## Peta referensi
@@ -40,7 +42,7 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Report yang menyentuh dua kelas dicatat di kelas utamanya saja dan silangnya disebut, tidak dobel hitung antar kelas.
 
-- Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Tools dan kebutuhan pasang ada di references/tools-hunter.md.
+- Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Mapping recon dan audit celah hunt ada di references/recon-mapping.md. Tools dan kebutuhan pasang ada di references/tools-hunter.md.
 
 ## Aturan kartu pola
 
