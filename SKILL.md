@@ -15,6 +15,21 @@ Satu permukaan aktif hanya membuka satu file kelas yang relevan. Sebelum request
 
 Dua puluh menit pertama hunt wajib menghasilkan artefak nyata, charter satu halaman, matriks otorisasi atau inventaris permukaan, snapshot permukaan, dan catatan cakupan. Belum ada artefak berarti masih membaca, bukan hunt, persempit program atau permukaan sampai artefaknya bisa dibuat.
 
+## Lapisan eksekusi
+
+Korpus kartu adalah sumber pola dan batas bukti. Script di folder scripts adalah lapisan eksekusinya dan wajib dipakai pada gerbang yang cocok, bukan dibaca sebagai catatan. Urutan dan contoh perintah ada di scripts/README.md.
+
+- scripts/preflight.py sebelum hunt pertama, gagal berarti perbaiki pemasangan dulu.
+- scripts/scope_gate.py sebelum recon aktif, fee bukan 0 atau payout kosong atau target luar scope berarti STOP.
+- scripts/card_lookup.py saat sinyal permukaan muncul, hasilnya kartu relevan plus batas versi rendahnya.
+- scripts/ledger.py sebelum request aktif pertama dan tiap ganti aktor objek atau state.
+- scripts/novelty.py di jam pertama kandidat, artefaknya diisi hasil pencarian nyata, lalu scripts/novelty_gate.py memeriksa isinya. State hunt dari scope_gate mengikat scope, ledger, dan novelty ke program plus target yang sama, scaffold menolak jalan sebelum novelty PASS.
+- scripts/report_scaffold.py sesudah dampak terbukti, rangka drafnya lahir dari kartu terpilih.
+- scripts/draft_gate.py sebelum draf disampaikan, HOLD berarti draf belum layak.
+- scripts/corpus_index.py saat korpus berubah, kartu kuat URL kurang dari 5 wajib turun atau dilengkapi.
+
+Script tidak mengirim request ke target, tidak submit, dan tidak memutuskan bug valid. Bukti hunt dan kontrol pembanding tetap penentunya.
+
 
 ## Kapan dipakai
 

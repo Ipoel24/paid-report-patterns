@@ -16,6 +16,8 @@ Mulai dari SKILL.md. File itu pintu masuknya, berisi kapan skill dipakai, urutan
 
 Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Mapping recon 16 tahap, skor peluang bayar, urutan hari pertama Hermes, dan celah terbuka ada di references/recon-mapping.md. Tools per tahap, batas rate, dan kebutuhan pasang ada di references/tools-hunter.md.
 
+Lapisan eksekusi ada di scripts. Preflight cek pemasangan, scope gate menjalankan gerbang fee payout dan scope, card lookup mencari kartu dari sinyal permukaan, ledger menulis baris wajib sebelum request aktif, novelty membuat artefak cek duplikat, report scaffold membuat rangka draf dari kartu terpilih, draft gate menahan draf belum lengkap, corpus index mengaudit syarat kartu. Contoh perintah lengkap ada di scripts/README.md.
+
 ## Pasang di Hermes
 
 Clone atau salin folder ini utuh dengan nama paid-report-patterns, SKILL.md dan skill.yaml di root folder, references di bawahnya, path referensi relatif dari root skill. skill.yaml include_in_prompt true. Cek tools Hermes pakai perintah di references/tools-hunter.md sebelum install apa pun, prioritas mitmproxy, asciinema, docker atau podman bila belum ada. Scope tertulis, akun tes, dan gerbang fee submit 0 dolar disiapkan sebelum hunt, skill ini mengumpulkan draf saja dan submit tetap go ahead eksplisit per laporan.
