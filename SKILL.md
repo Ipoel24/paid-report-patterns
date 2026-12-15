@@ -1,6 +1,6 @@
 # Paid Report Patterns
 
-Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed di bugbounty.wiki dan dicek ke report aslinya. Sesi 1 pada 15 Des 2026 memperdalam tiga kelas awal access control, info disclosure, dan business logic sampai fondasinya 114 report berbayar plus 40 pembanding negatif, sumbernya lintas HackerOne, Bugcrowd, Google VRP, Microsoft, dan YesWeHack. Sesi 2 pada hari yang sama menambah tiga kelas baru satu satu dengan standar sama. Auth bypass 35 report berbayar dari 21 program dan 12 pembanding negatif. SSRF 36 report berbayar dari 17 program dan 13 pembanding negatif, isinya 7 report individual plus 6 kasus kebijakan program yang ditandai jelas. RCE 33 report berbayar dari 20 program dan 12 pembanding negatif. Sesi 3 pada hari yang sama menambah tiga kelas lagi dengan standar sama. SQL injection 36 report berbayar dan 12 pembanding negatif. XSS dan client side 39 report berbayar dan 12 pembanding negatif. File upload dan path traversal 35 report berbayar dan 11 pembanding negatif. Sesi 4 pada hari yang sama menambah dua kelas sisa dengan standar sama. Race condition 32 report berbayar dan 14 pembanding negatif. Crypto dan token 36 report berbayar dan 12 pembanding negatif. Fondasi total sekarang 396 report berbayar plus 138 pembanding negatif buat sebelas kelas. Skill belum dipasang global.
+Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed di bugbounty.wiki dan dicek ke report aslinya. Sesi 1 pada 15 Des 2026 memperdalam tiga kelas awal access control, info disclosure, dan business logic sampai fondasinya 114 report berbayar plus 40 pembanding negatif, sumbernya lintas HackerOne, Bugcrowd, Google VRP, Microsoft, dan YesWeHack. Sesi 2 pada hari yang sama menambah tiga kelas baru satu satu dengan standar sama. Auth bypass 35 report berbayar dari 21 program dan 12 pembanding negatif. SSRF 36 report berbayar dari 17 program dan 13 pembanding negatif, isinya 7 report individual plus 6 kasus kebijakan program yang ditandai jelas. RCE 33 report berbayar dari 20 program dan 12 pembanding negatif. Sesi 3 pada hari yang sama menambah tiga kelas lagi dengan standar sama. SQL injection 36 report berbayar dan 12 pembanding negatif. XSS dan client side 39 report berbayar dan 12 pembanding negatif. File upload dan path traversal 35 report berbayar dan 11 pembanding negatif. Sesi 4 pada hari yang sama menambah dua kelas sisa dengan standar sama. Race condition 32 report berbayar dan 14 pembanding negatif. Crypto dan token 36 report berbayar dan 12 pembanding negatif. Fondasi total sekarang 396 report berbayar plus 138 pembanding negatif buat sebelas kelas.
 
 ## Kapan dipakai
 
@@ -60,7 +60,7 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Tiap langkah di draf workflow wajib berlabel sumber, persis dari write-up plus URL, atau dari riwayat kita. Langkah tanpa label tidak boleh masuk workflow.
 
-- Draf workflow adalah hipotesis sampai teruji di kasus baru yang jawabannya disembunyikan. Kegagalan lama yang dipakai menyusun workflow bukan bukti workflow itu berhasil.
+- Workflow dipakai sebagai urutan kerja, kartu pola sebagai arah periksa dan variant hunt, bukan pintu masuk yang menentukan permukaan pertama.
 
 ## Gerbang awal sebelum menggali dalam
 

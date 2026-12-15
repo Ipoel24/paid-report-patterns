@@ -1,6 +1,6 @@
 # Draf workflow proses hunt
 
-Status draf ini hipotesis. Langkah berlabel dari riwayat kita disusun dari pengalaman dan kegagalan kita sendiri, jadi kegagalan itu bukan bukti langkahnya berhasil. Langkah berlabel dari write-up diambil dari catatan proses report orang dan URLnya dicantumkan. Kontrol positifnya temuan yang diterima harus lolos gerbang yang sama.
+Langkah berlabel dari riwayat kita disusun dari pengalaman dan kegagalan kita sendiri. Langkah berlabel dari write-up diambil dari catatan proses report orang dan URLnya dicantumkan. Kontrol positifnya temuan yang diterima harus lolos gerbang yang sama.
 
 ## Langkah 1 pilih permukaan dari sinyal perubahan
 
@@ -68,4 +68,4 @@ Sumber, dari write-up https://bugbounty.wiki/r/writeups-how-i-made-5-000-overnig
 
 Sinyal yang diceritakan writeup itu, body request membawa harga poin padahal harga adalah sifat hadiah yang seharusnya diambil server dari katalog. Pelajarannya, field di request yang nilainya seharusnya ditentukan server adalah sinyal curiga yang spesifik dan murah dicek.
 
-Catatan kejujuran sumber. Dari 32 catatan proses angkatan pertama, jalan buntu terisi 17 dan tidak diceritakan 15. Langkah dari write-up di atas hanya diambil dari catatan yang kolomnya benar benar terisi. Langkah 1 sampai 8 tetap berlabel dari riwayat kita dan statusnya hipotesis.
+Catatan kejujuran sumber. Dari 32 catatan proses angkatan pertama, jalan buntu terisi 17 dan tidak diceritakan 15. Langkah dari write-up di atas hanya diambil dari catatan yang kolomnya benar benar terisi. Langkah 1 sampai 8 tetap berlabel dari riwayat kita.

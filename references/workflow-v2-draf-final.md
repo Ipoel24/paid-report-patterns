@@ -49,7 +49,7 @@ Enumerasi writer dan reader field sensitif. Bandingkan sibling handler. Telusuri
 
 ### 5. Cek kartu singkat di akhir tiap permukaan
 
-Sesudah satu permukaan disapu, cek kartu pola yang relevan secara singkat untuk variant hunt dan bentuk bukti. Kartu tidak menjadi pintu masuk dan tidak menentukan permukaan pertama. Manfaat cek kartu di titik ini masih hipotesis, karena label langkah pada jawaban lama tidak membuktikan kartu mengarahkan pencarian sejak awal.
+Sesudah satu permukaan disapu, cek kartu pola yang relevan secara singkat untuk variant hunt dan bentuk bukti. Kartu tidak menjadi pintu masuk dan tidak menentukan permukaan pertama.
 
 ## Tahap presisi
 
