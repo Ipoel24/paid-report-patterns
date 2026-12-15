@@ -1,0 +1,5 @@
+name: "paid_report_patterns"
+title: "Paid Report Patterns"
+description: "Kartu pola dari report bug bounty yang pernah dibayar plus draf workflow proses hunt, dipakai saat menilai kandidat, menulis rebuttal triager, dan mencari varian. Angkatan pertama tiga kelas, access control, info disclosure, business logic."
+category: "Work and knowledge"
+include_in_prompt: false
