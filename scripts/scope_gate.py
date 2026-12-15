@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -11,14 +12,34 @@ from common import hunt_key, save_state
 
 
 def parse_target(value):
-    parsed = urlparse(value if "://" in value else "//" + value)
-    return parsed
+    text = value.strip().strip('"').strip("'")
+    url_match = re.search(r"https?://[^\s\"']+", text)
+    if url_match:
+        return urlparse(url_match.group(0))
+    host_match = re.search(
+        r"(\*\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+|localhost)(?::([0-9]{2,5})(?![0-9.]))?(/[^\s\"']*)?",
+        text.lower(),
+    )
+    if not host_match:
+        return urlparse("//invalid.invalid")
+    wildcard = host_match.group(1) or ""
+    host = host_match.group(2)
+    port = f":{host_match.group(3)}" if host_match.group(3) else ""
+    path = host_match.group(4) or ""
+    return urlparse(f"//{wildcard}{host}{port}{path}")
+
+
+def safe_port(parsed):
+    try:
+        return parsed.port
+    except ValueError:
+        return -1
 
 
 def match_scope(target, patterns):
     parsed = parse_target(target)
     host = (parsed.hostname or "").lower().strip(".")
-    target_port = parsed.port
+    target_port = safe_port(parsed)
     target_path = parsed.path or "/"
     for raw in patterns:
         pattern = raw.strip().lower()
@@ -26,11 +47,13 @@ def match_scope(target, patterns):
             continue
         if "*" in pattern and not pattern.startswith("*."):
             continue
+        if " " in pattern or ("." not in pattern and pattern != "localhost"):
+            continue
         wildcard = pattern.startswith("*.") 
         clean = pattern[2:] if wildcard else pattern
         parsed_pattern = parse_target(clean)
         pattern_host = (parsed_pattern.hostname or "").lower().strip(".")
-        pattern_port = parsed_pattern.port
+        pattern_port = safe_port(parsed_pattern)
         pattern_path = parsed_pattern.path or "/"
         if wildcard:
             if host == pattern_host or not host.endswith("." + pattern_host):

@@ -152,3 +152,36 @@ class RouterFeedbackTests(unittest.TestCase):
             result = run("scripts/feedback.py", "check", "--file", str(file_path))
             self.assertEqual(result.returncode, 1)
             self.assertIn("GERBANG SALAH", result.stdout)
+
+
+class HermesRegressionTests(unittest.TestCase):
+    def test_scope_mixed_entries_and_free_text_target(self):
+        with tempfile.TemporaryDirectory() as folder:
+            scope = Path(folder) / "scope.txt"
+            scope.write_text(
+                '"mattermost public bug bounty engagement",\nmattermost.example.com\n',
+                encoding="utf-8",
+            )
+            result = run(
+                "scripts/scope_gate.py", "--program", "Mattermost",
+                "--target", "mattermost.example.com:11.7.0 (local lab)",
+                "--scope-file", str(scope), "--fee", "0", "--payout-max", "1000",
+                "--fee-source", "https://example.com/program", "--kyc", "free",
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("PASS", result.stdout)
+
+    def test_router_mattermost_surfaces(self):
+        for surface, expected in [
+            (("plugin", "endpoint"), "access-control"),
+            (("webrtc", "token"), "auth-bypass"),
+            (("websocket",), "access-control"),
+            (("api", "endpoint"), "access-control"),
+            (("auth",), "auth-bypass"),
+            (("session",), "auth-bypass"),
+            (("token",), "crypto-token"),
+        ]:
+            result = run("scripts/router.py", *surface, "--json")
+            self.assertEqual(result.returncode, 0, str(surface) + result.stdout + result.stderr)
+            data = json.loads(result.stdout)
+            self.assertEqual(data["routes"][0]["class"], expected, surface)

@@ -28,14 +28,14 @@ ROUTES = [
     {
         "class": "access-control",
         "file": "references/access-control.md",
-        "keywords": ["role", "tenant", "permission", "admin panel", "object owner", "authorization", "privilege"],
+        "keywords": ["role", "tenant", "permission", "admin panel", "object owner", "authorization", "privilege", "api endpoint", "endpoint", "websocket", "plugin endpoint", "channel member", "team member"],
         "pay_signal": "aktor rendah membaca atau mengubah objek milik pihak lain",
         "stop_signal": "objek sendiri, data publik, atau admin penuh yang memang dipercaya",
     },
     {
         "class": "auth-bypass",
         "file": "references/auth-bypass.md",
-        "keywords": ["login bypass", "password reset", "mfa", "otp", "session fixation", "forgot password", "magic link"],
+        "keywords": ["login bypass", "password reset", "mfa", "otp", "session fixation", "forgot password", "magic link", "session", "auth", "authentication", "webrtc token", "join token"],
         "pay_signal": "sesi akun korban didapat tanpa kredensial sahnya",
         "stop_signal": "enumerasi akun atau pesan error beda saja",
     },
@@ -77,7 +77,7 @@ ROUTES = [
     {
         "class": "rce",
         "file": "references/rce.md",
-        "keywords": ["rce", "command execution", "template command", "plugin install", "code execution", "shell"],
+        "keywords": ["rce", "command execution", "template command", "plugin install", "code execution", "shell", "plugin", "extension", "webhook command", "slash command"],
         "pay_signal": "perintah pilihan penyerang jalan di host target",
         "stop_signal": "admin penuh yang memang boleh menjalankan kode",
     },
@@ -119,14 +119,14 @@ ROUTES = [
     {
         "class": "crypto-token",
         "file": "references/crypto-token.md",
-        "keywords": ["jwt", "token signature", "random token", "encryption", "hash collision", "api key format"],
+        "keywords": ["jwt", "token signature", "random token", "encryption", "hash collision", "api key format", "token", "webrtc", "api key", "secret key", "bearer"],
         "pay_signal": "token palsu diterima atau rahasia bisa dipulihkan",
         "stop_signal": "format token lemah di teori tanpa token yang diterima",
     },
     {
         "class": "info-disclosure",
         "file": "references/info-disclosure.md",
-        "keywords": ["info disclosure", "secret leak", "config exposed", "debug endpoint", "source map", "backup file"],
+        "keywords": ["info disclosure", "secret leak", "config exposed", "debug endpoint", "source map", "backup file", "api", "config", "debug", "version endpoint"],
         "pay_signal": "rahasia atau data privat pihak lain terbaca",
         "stop_signal": "versi, banner, atau data publik saja",
     },
