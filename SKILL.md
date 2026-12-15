@@ -38,7 +38,7 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Report yang menyentuh dua kelas dicatat di kelas utamanya saja dan silangnya disebut, tidak dobel hitung antar kelas.
 
-- Draf workflow dan peta kegagalan ada di references/workflow.md dan references/peta-kegagalan.md.
+- Draf workflow ada di references/workflow.md.
 
 ## Aturan kartu pola
 
@@ -76,7 +76,7 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 ## Gerbang draf dan lampiran
 
-Gerbang ini masuk 15 Des 2026 sesudah Vendure Informative dan Solr Not Applicable, keduanya payout 0. Mekanisme yang benar saja tidak cukup. Draf yang buktinya tidak bisa diulang triager dari nol akan mati di intake walau bugnya nyata.
+Gerbang ini masuk 15 Des 2026 sesudah dua laporan mati payout 0 di intake. Mekanisme yang benar saja tidak cukup. Draf yang buktinya tidak bisa diulang triager dari nol akan mati di intake walau bugnya nyata.
 
 - Reproduksi wajib di latest stable resmi produknya. Versi lama, branch master, atau build tidak resmi hanya boleh jadi catatan tambahan, bukan bukti utama. Sebut versi persis yang diuji dan tanggal rilisnya bila terbaca.
 
