@@ -1,5 +1,5 @@
 name: "paid_report_patterns"
 title: "Paid Report Patterns"
-description: "Kartu pola dari report bug bounty yang pernah dibayar plus draf workflow proses hunt, dipakai saat menilai kandidat, menulis rebuttal triager, dan mencari varian. Sebelas kelas, access control, info disclosure, business logic, auth bypass, SSRF, RCE, SQL injection, XSS dan client side, file upload dan path traversal, race condition, crypto dan token."
+description: "Kartu pola dari report bug bounty yang pernah dibayar plus draf workflow proses hunt, dipakai saat menilai kandidat, menulis rebuttal triager, dan mencari varian. Delapan belas kelas, access control, info disclosure, business logic, auth bypass, SSRF, RCE, SQL injection, XSS dan client side, file upload dan path traversal, race condition, crypto dan token, GraphQL, OAuth dan SAML, deserialization XXE SSTI, cache poisoning, HTTP smuggling, subdomain takeover, CSRF clickjacking open redirect."
 category: "Work and knowledge"
 include_in_prompt: true

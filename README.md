@@ -4,15 +4,15 @@ Calon skill hunter dari pola report bug bounty yang benar benar dibayar, plus pe
 
 ## Fondasi
 
-373 report unik terbukti berbayar plus 138 pembanding negatif buat 11 kelas, sesudah audit status bayar per report 15 Des 2026. Rinciannya access control 30, info disclosure 36, business logic 25, auth bypass 35, SSRF 36, RCE 33, SQL injection 36, XSS dan client side 39, file upload dan path traversal 35, race condition 32, crypto dan token 36. Report tidak terbukti bayar tidak ikut hitungan dan hanya bukti mekanisme.
+373 report unik terbukti berbayar plus 138 pembanding negatif buat 11 kelas awal, ditambah 7 kelas baru 290 terbukti berbayar plus 93 negatif sebelum dedupe silang cache poisoning dan HTTP smuggling, total 18 kelas. Kelas baru GraphQL 38, OAuth dan SAML 33, deserialization XXE SSTI 39, cache poisoning 47, HTTP smuggling 49, subdomain takeover 42, CSRF clickjacking open redirect 42. Report tidak terbukti bayar tidak ikut hitungan dan hanya bukti mekanisme.
 
-Access control, info disclosure, business logic, auth bypass, SSRF, RCE, SQL injection, XSS dan client side, file upload dan path traversal, race condition, crypto dan token.
+Access control, info disclosure, business logic, auth bypass, SSRF, RCE, SQL injection, XSS dan client side, file upload dan path traversal, race condition, crypto dan token, GraphQL, OAuth dan SAML, deserialization XXE SSTI, cache poisoning, HTTP smuggling, subdomain takeover, CSRF clickjacking open redirect.
 
 Tiap kelas targetnya 30 sampai 50 report berbayar plus 10 sampai 15 pembanding negatif. Kartu pola kuat hanya naik bila muncul di minimal 5 report, minimal 3 program, minimal 3 independen, dan minimal 1 berbayar nominal jelas. Report yang pembayaran atau alasan triager resminya tidak terbaca tidak dihitung sebagai berbayar.
 
 ## Cara pakai
 
-Mulai dari SKILL.md. File itu pintu masuknya, berisi kapan skill dipakai, urutan kerja, gerbang draf dan lampiran, dan peta referensi kelas. Buka file kelas di references hanya yang relevan dengan target, jangan baca semua 11 kelas tiap hunt. File riset berbayar dan negatif adalah bukti fondasi di belakang kartu pola, dibuka saat perlu memeriksa sumber atau contoh penolakan.
+Mulai dari SKILL.md. File itu pintu masuknya, berisi kapan skill dipakai, urutan kerja, gerbang draf dan lampiran, dan peta referensi kelas. Buka file kelas di references hanya yang relevan dengan target, jangan baca semua 18 kelas tiap hunt. File riset berbayar dan negatif adalah bukti fondasi di belakang kartu pola, dibuka saat perlu memeriksa sumber atau contoh penolakan.
 
 Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Mapping recon 16 tahap, skor peluang bayar, urutan hari pertama Hermes, dan celah terbuka ada di references/recon-mapping.md. Tools per tahap, batas rate, dan kebutuhan pasang ada di references/tools-hunter.md.
 

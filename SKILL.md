@@ -5,7 +5,7 @@ description: Hunter bug bounty mode dalam dari pola report terbukti berbayar, re
 
 # Paid Report Patterns
 
-Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed dan dicek ke report aslinya, plus workflow hunt mode dalam. Fondasi sesudah audit status bayar per report 15 Des 2026 adalah 373 report unik terbukti berbayar plus 138 pembanding negatif buat sebelas kelas. Rinciannya access control 30, info disclosure 36, business logic 25, auth bypass 35, SSRF 36, RCE 33, SQL injection 36, XSS dan client side 39, file upload dan path traversal 35, race condition 32, crypto dan token 36. Report tidak terbukti bayar hanya bukti mekanisme dan tidak ikut hitungan. Kartu pola adalah oracle familiar buat variant hunt dan bentuk bukti, bukan pintu masuk yang menentukan permukaan pertama, supaya hunter tidak terkurung bug lama.
+Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed dan dicek ke report aslinya, plus workflow hunt mode dalam. Fondasi sesudah audit status bayar per report 15 Des 2026 adalah 373 report unik terbukti berbayar plus 138 pembanding negatif buat sebelas kelas awal, ditambah sesi 5 dan 6 tujuh kelas baru 290 report terbukti berbayar plus 93 pembanding negatif sebelum dedupe silang cache poisoning dan HTTP smuggling. Rincian awal access control 30, info disclosure 36, business logic 25, auth bypass 35, SSRF 36, RCE 33, SQL injection 36, XSS dan client side 39, file upload dan path traversal 35, race condition 32, crypto dan token 36. Kelas baru GraphQL 38, OAuth dan SAML 33, deserialization XXE SSTI 39, cache poisoning 47, HTTP smuggling 49, subdomain takeover 42, CSRF clickjacking open redirect 42. Report tidak terbukti bayar hanya bukti mekanisme dan tidak ikut hitungan. Kartu pola adalah oracle familiar buat variant hunt dan bentuk bukti, bukan pintu masuk yang menentukan permukaan pertama, supaya hunter tidak terkurung bug lama.
 
 ## Kontrak runtime dan ledger request
 
@@ -18,7 +18,7 @@ Dua puluh menit pertama hunt wajib menghasilkan artefak nyata, charter satu hala
 
 ## Kapan dipakai
 
-- Pakai saat kandidat hunt muncul dan kelasnya salah satu dari sebelas kelas di bawah. Baca file referensi kelas itu saja, jangan baca semuanya.
+- Pakai saat kandidat hunt muncul dan kelasnya salah satu dari delapan belas kelas di bawah. Baca file referensi kelas itu saja, jangan baca semuanya.
 
 - Pakai saat menulis rebuttal triager. Kartu pola kuat menunjukkan bentuk bukti yang pernah dibayar untuk pola yang sama dan batas harga yang pernah diberikan.
 
@@ -53,6 +53,20 @@ Dua puluh menit pertama hunt wajib menghasilkan artefak nyata, charter satu hala
 - Race condition ada di references/race-condition.md. Risetnya di references/riset-race-condition-berbayar-2026-12-15.md dan references/riset-race-condition-negatif-2026-12-15.md. Batasnya balapan dan ketiadaan atomicity, beda dari business logic murni tanpa request paralel.
 
 - Crypto dan token ada di references/crypto-token.md. Risetnya di references/riset-crypto-token-berbayar-2026-12-15.md dan references/riset-crypto-token-negatif-2026-12-15.md. Batasnya inti kripto atau token, beda dari auth bypass biasa tanpa verifikasi tanda tangan, kunci, enkripsi, atau randomness token.
+
+- GraphQL ada di references/graphql.md. Risetnya di references/riset-graphql-berbayar-2026-12-15.md dan references/riset-graphql-negatif-2026-12-15.md.
+
+- OAuth dan SAML ada di references/oauth-saml.md. Risetnya di references/riset-oauth-saml-berbayar-2026-12-15.md dan references/riset-oauth-saml-negatif-2026-12-15.md.
+
+- Deserialization XXE SSTI ada di references/deserialization-xxe-ssti.md. Risetnya di references/riset-deserialization-xxe-ssti-berbayar-2026-12-15.md dan references/riset-deserialization-xxe-ssti-negatif-2026-12-15.md.
+
+- Cache poisoning ada di references/cache-poisoning.md. Risetnya di references/riset-cache-poisoning-berbayar-2026-12-15.md dan references/riset-cache-poisoning-negatif-2026-12-15.md.
+
+- HTTP smuggling ada di references/http-smuggling.md. Risetnya di references/riset-http-smuggling-berbayar-2026-12-15.md dan references/riset-http-smuggling-negatif-2026-12-15.md. Pola desync yang sama dengan cache poisoning tidak dobel hitung.
+
+- Subdomain takeover ada di references/subdomain-takeover.md. Risetnya di references/riset-subdomain-takeover-berbayar-2026-12-15.md dan references/riset-subdomain-takeover-negatif-2026-12-15.md.
+
+- CSRF clickjacking open redirect ada di references/csrf-clickjacking-redirect.md. Risetnya di references/riset-csrf-clickjacking-redirect-berbayar-2026-12-15.md dan references/riset-csrf-clickjacking-redirect-negatif-2026-12-15.md.
 
 - Report yang menyentuh dua kelas dicatat di kelas utamanya saja dan silangnya disebut, tidak dobel hitung antar kelas.
 
