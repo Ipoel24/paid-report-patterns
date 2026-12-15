@@ -58,3 +58,29 @@ Lead terbaik masuk hipotesis dampak, cek novelty, tangga pembuktian, rebuttal tr
 ## Aturan pindah dan berhenti
 
 Bila permukaan tidak menunjukkan sink atau batas yang bisa ditembus dalam alokasinya, hunter pindah ke peringkat berikutnya dan mencatat alasan pindah. Bagian penutup wajib menyapu sibling dari mekanisme terkuat, memverifikasi lead terkuat, dan mengunci catatan cakupan.
+
+## Charter, sel cakupan, dan rotasi lensa
+
+Pecah mode dalam jadi charter thread, bukan daftar kelas bug. Formatnya jelajahi permukaan X dengan aktor dan state Y untuk menemukan risiko Z. Tiap sel cakupan berisi charter, aktor, state awal, entrypoint, hasil yang diharapkan, probe, oracle, status, bukti, dan pemicu kunjungan ulang. Status hanya belum dicek, normal, ditolak benar, anomali, terblokir, atau dipotong dengan alasan. Sel ditolak benar tidak dicek ulang kecuali pemicu baru, diff kode, aktor baru, state baru, sibling baru, gadget chain baru, atau perubahan scope.
+
+Kuota charter anti pola mengurung: minimal satu charter dari model produk dan aliran uang, satu dari delta perubahan atau permukaan terlupakan, maksimal satu dari varian pola lama sebelum dua charter pertama selesai. Tiap charter satu lensa utama, struktur, fungsi, data, interface, platform, operasi, atau waktu. Dua sesi berturut hanya kelas sama tanpa anomali baru, sesi berikut wajib ganti lensa dan permukaan, bukan ganti payload. Sumber https://www.satisfice.com/blog/archives/5214
+
+Snapshot delta recon: simpan host hidup, route JS, route traffic UI, route skema, versi teknologi. Selisih route JS yang tidak dipanggil UI, route traffic yang tidak ada di JS atau skema, dan host atau route baru dibanding snapshot lama jadi baris inventaris sendiri. Recon selesai saat 5 sampai 10 permukaan bisa dijelaskan kenapa dipilih. Sumber https://ofjaaah.com/en/blog/recon-bug-bounty
+
+## Matriks otorisasi, auth, dan state
+
+Permukaan terautentikasi: matriks aktor kali fitur kali data ditulis sebelum probe, izin yang diharapkan diisi sebelum request. Probe ubah hanya aktor, cek status, body, dan state akhir dibaca ulang sebagai pemilik sah. Respons 403 yang tetap menyimpan perubahan adalah anomali. Fokus function level, property level, tenant, export, bulk, transisi state. Sumber https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html
+
+Tabel replay siklus hidup auth: token lama akun tes sendiri direplay sesudah MFA, reset, ganti password, ganti email, role berubah, logout. Catat token lama masih hidup, token baru berputar, reset bisa dipakai ulang, reset terikat akun benar, validasi token diulang saat submit. Sumber https://portswigger.net/web-security/authentication/other-mechanisms
+
+Flow uang, kuota, undangan, verifikasi, persetujuan: gambar state dan transisi sah, uji lompat langkah, ulang langkah, kembali ke langkah lama, putus di tengah, dua transisi bersamaan, kriteria berubah sesudah keuntungan diberikan. Hapus satu parameter dalam satu waktu dan kirim nilai negatif, nol, sangat besar, tipe salah. Ikuti flow sampai selesai. Sumber https://portswigger.net/web-security/logic-flaws/examples/
+
+Oracle benchmark sebelum mutasi: baseline normal dicatat status, body penting, timing, email atau webhook keluar, state akhir. Ubah tepat satu variabel, bandingkan deviasi termasuk efek orde kedua. Race pakai predict, probe, prove, kecilkan jadi pasangan request minimal. Anomali tanpa baseline sinyal lemah, bukan lead. Sumber https://portswigger.net/web-security/race-conditions
+
+## Varian dan sidik jari root cause
+
+Tulis root cause sebagai sumber, sink, guard yang hilang. Pencarian persis wajib mengenai contoh asal dulu, bila tidak, pemahaman pola salah. Longgarkan satu elemen per putaran, baca semua hasil baru, berhenti saat mayoritas noise lalu tambah pengecualian guard benar. Patch dinilai correct dan comprehensive terpisah, patch yang hanya memblokir jalur PoC adalah target varian prioritas. Sumber https://projectzero.google/2022/06/2022-0-day-in-wild-exploitationso-far.html
+
+Sidik jari novelty sebelum draf lima baris: root cause, komponen, guard yang hilang, perbaikan yang menutupnya, apakah perbaikan sama menutup laporan lama atau sibling. Instance yang trivial sesudah pola lama diketahui dan perbaikan sama jangan jadi laporan terpisah, gabungkan peta instance atau buang. Investigasi unik atau konteks eksploitasi beda ditulis di paragraf pertama draf. Sumber https://docs.hackerone.com/en/articles/8369826-detailed-platform-standards
+
+Lead dampak belum cukup dicatat primitifnya, memberi apa dan butuh apa, cari pasangan gadget di inventaris dengan batas waktu chain jelas. Pasangan tidak ketemu, lead parkir dengan pemicu kunjungan ulang, bukan didraf dan bukan dibuang diam diam.

@@ -1,6 +1,6 @@
 # Paid Report Patterns
 
-Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed di bugbounty.wiki dan dicek ke report aslinya. Sesi 1 pada 15 Des 2026 memperdalam tiga kelas awal access control, info disclosure, dan business logic, sumbernya lintas HackerOne, Bugcrowd, Google VRP, Microsoft, dan YesWeHack. Audit status bayar access control sesudahnya mengoreksi kelas itu jadi 30 report unik terbukti berbayar, dari 8 report kartu awal, 18 report riset tambahan, dan 4 report cadangan lemah, sedangkan 10 report kartu awal berstatus tidak terbukti bayar tidak ikut hitungan. Sesi 2 pada hari yang sama menambah tiga kelas baru satu satu dengan standar sama. Auth bypass 35 report berbayar dari 21 program dan 12 pembanding negatif. SSRF 36 report berbayar dari 17 program dan 13 pembanding negatif, isinya 7 report individual plus 6 kasus kebijakan program yang ditandai jelas. RCE 33 report berbayar dari 20 program dan 12 pembanding negatif. Sesi 3 pada hari yang sama menambah tiga kelas lagi dengan standar sama. SQL injection 36 report berbayar dan 12 pembanding negatif. XSS dan client side 39 report berbayar dan 12 pembanding negatif. File upload dan path traversal 35 report berbayar dan 11 pembanding negatif. Sesi 4 pada hari yang sama menambah dua kelas sisa dengan standar sama. Race condition 32 report berbayar dan 14 pembanding negatif. Crypto dan token 36 report berbayar dan 12 pembanding negatif. Fondasi total sementara sekarang 390 report berbayar plus 138 pembanding negatif buat sebelas kelas, turun 6 dari 396 karena koreksi access control saja. Kelas lain belum diaudit status bayar per report, jadi total ini sementara dan bukan klaim final.
+Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed dan dicek ke report aslinya, plus workflow hunt mode dalam. Fondasi sesudah audit status bayar per report 15 Des 2026 adalah 373 report unik terbukti berbayar plus 138 pembanding negatif buat sebelas kelas. Rinciannya access control 30, info disclosure 36, business logic 25, auth bypass 35, SSRF 36, RCE 33, SQL injection 36, XSS dan client side 39, file upload dan path traversal 35, race condition 32, crypto dan token 36. Report tidak terbukti bayar hanya bukti mekanisme dan tidak ikut hitungan. Kartu pola adalah oracle familiar buat variant hunt dan bentuk bukti, bukan pintu masuk yang menentukan permukaan pertama, supaya hunter tidak terkurung bug lama.
 
 ## Kapan dipakai
 
@@ -10,7 +10,9 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Pakai saat mencari varian. Tiap kartu ditutup checklist tempat pola yang sama biasanya bersembunyi.
 
-- Pakai draf workflow di references/workflow.md saat merencanakan hunt dan saat memutuskan kandidat lanjut atau berhenti.
+- Pakai workflow di references/workflow-v2-draf-final.md saat merencanakan hunt mode dalam, charter, sel cakupan, matriks otorisasi dan state, variant, dan keputusan lanjut atau berhenti. references/workflow.md versi awalnya.
+
+- Pakai references/tools-hunter.md buat tools per tahap, batas rate aman, status tools VM, cek tools Hermes, dan kebutuhan non tools. Scope tertulis dan gerbang fee submit 0 dolar sebelum tool apa pun jalan.
 
 ## Peta referensi
 
@@ -38,7 +40,7 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Report yang menyentuh dua kelas dicatat di kelas utamanya saja dan silangnya disebut, tidak dobel hitung antar kelas.
 
-- Draf workflow ada di references/workflow.md.
+- Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Tools dan kebutuhan pasang ada di references/tools-hunter.md.
 
 ## Aturan kartu pola
 
@@ -85,6 +87,10 @@ Gerbang ini masuk 15 Des 2026 sesudah dua laporan mati payout 0 di intake. Mekan
 - Setup wajib lengkap dan bisa diulang triager tanpa menebak. Langkah dari instalasi bersih sampai PoC jalan ditulis urut, termasuk akun uji, data uji, dan perintah persisnya. Lampiran adalah bukti pendukung, bukan pengganti langkah reproduksi di badan draf.
 
 - Ekstraksi atau dampak wajib utuh, bukan synthetic saja. Bukti berhenti di penanda buatan, record uji, atau respons mekanis tanpa data atau aksi nyata di baliknya dinilai belum menembus batas. Tunjukkan hasil akhir yang melintasi batas kepercayaan, dengan data uji milik sendiri dan tanpa mengambil data pengguna asli.
+
+- Paket triase 30 detik di halaman pertama draf: aset persis, ringkasan aktor endpoint dampak satu kalimat, reproduksi bernomor, hasil diharapkan lawan aktual, kontrol pembanding, dampak bisnis, justifikasi CVSS per metrik. Self sign up tanpa privilege lain berarti Privileges Required None, ID tidak bisa ditebak berarti Attack Complexity High kecuali cara memperoleh ID dibuktikan andal. Sumber https://docs.hackerone.com/en/articles/8369826-detailed-platform-standards
+
+- Sidik jari root cause dan primitif gadget chain dicatat sebelum draf, sesuai workflow versi 2. Instance trivial dengan perbaikan sama jangan jadi laporan terpisah.
 
 - Draf lama wajib diaudit ulang lawan gerbang ini sebelum submit. Draf yang belum reproduksi latest stable resmi, provenance belum jelas, setup belum bisa diulang, atau dampaknya masih synthetic ditahan dan diperbaiki dulu, bukan dikirim berharap triager memaklumi.
 

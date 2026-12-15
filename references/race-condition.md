@@ -8,7 +8,7 @@ Syarat kuat pembuka. Race condition yang dibayar hampir selalu menunjukkan invar
 
 ## Kartu 1. Nilai sekali pakai dipakai berulang karena cek dan penandaan tidak atomik
 
-Bukti: 8 report, 8 program. Stripe, Cosmos, Helium, Reddit, InnoGames, Bugcrowd yang namanya tidak disebut, Facebook, dan Mega. Nominal jelas yang terbaca 250 euro sampai 7.500 dolar AS.
+Bukti: 8 report, 8 program. Stripe, Cosmos, Helium, Reddit, InnoGames, Bugcrowd yang namanya tidak disebut, Facebook, dan Mega. Nominal jelas yang terbaca 250 dolar AS pada Helium sampai 7.500 dolar AS, dan terpisah satu report 250 euro pada Mega.
 
 Report yang dibaca:
 
@@ -108,7 +108,7 @@ Daftar cek varian:
 
 ## Kartu 4. TOCTOU file, symlink, dan izin pada library dan updater
 
-Bukti: 6 report, 5 program. Microsoft, Internet Bug Bounty, PlayStation, dan Google Chrome, dengan Internet Bug Bounty menyumbang dua report. Nominal jelas yang terbaca 2.000 dolar AS sampai 10.000 dolar AS.
+Bukti: 6 report, 4 program. Microsoft, Internet Bug Bounty, PlayStation, dan Google Chrome, dengan Internet Bug Bounty menyumbang 3 report. Nominal jelas yang terbaca 2.000 dolar AS sampai 10.000 dolar AS.
 
 Report yang dibaca:
 
@@ -140,7 +140,7 @@ Daftar cek varian:
 
 ## Kartu 5. State bersama native tanpa locking menjadi korupsi memori
 
-Bukti: 8 report, 4 program. PlayStation, Google Chrome, Internet Bug Bounty, dengan Chrome menyumbang empat report dan PlayStation serta Internet Bug Bounty masing masing dua. Nominal jelas yang terbaca 480 dolar AS sampai 10.000 dolar AS.
+Bukti: 8 report, 3 program. PlayStation, Google Chrome, dan Internet Bug Bounty, dengan Chrome menyumbang 4 report, PlayStation 2 report, dan Internet Bug Bounty 2 report. Nominal jelas yang terbaca 480 dolar AS sampai 10.000 dolar AS.
 
 Report yang dibaca:
 

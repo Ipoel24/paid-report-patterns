@@ -4,17 +4,21 @@ Calon skill hunter dari pola report bug bounty yang benar benar dibayar, plus pe
 
 ## Fondasi
 
-390 report berbayar plus 138 pembanding negatif buat 11 kelas, total sementara checkpoint 15 Des 2026. Angka ini turun 6 dari 396 karena audit status bayar access control saja, yang sekarang terhitung 30 report unik terbukti berbayar. Kelas lain belum diaudit status bayar per report, jadi total ini bukan klaim final.
+373 report unik terbukti berbayar plus 138 pembanding negatif buat 11 kelas, sesudah audit status bayar per report 15 Des 2026. Rinciannya access control 30, info disclosure 36, business logic 25, auth bypass 35, SSRF 36, RCE 33, SQL injection 36, XSS dan client side 39, file upload dan path traversal 35, race condition 32, crypto dan token 36. Report tidak terbukti bayar tidak ikut hitungan dan hanya bukti mekanisme.
 
 Access control, info disclosure, business logic, auth bypass, SSRF, RCE, SQL injection, XSS dan client side, file upload dan path traversal, race condition, crypto dan token.
 
-Tiap kelas targetnya 30 sampai 50 report berbayar plus 10 sampai 15 pembanding negatif. Kartu pola kuat hanya naik bila muncul di minimal 5 report, minimal 3 program, minimal 3 independen, dan minimal 1 berbayar nominal jelas. Report yang pembayaran atau alasan triager resminya tidak terbaca tidak dihitung sebagai berbayar. Di access control, 10 report kartu awal berstatus tidak terbukti bayar dan hanya dipakai sebagai bukti mekanisme.
+Tiap kelas targetnya 30 sampai 50 report berbayar plus 10 sampai 15 pembanding negatif. Kartu pola kuat hanya naik bila muncul di minimal 5 report, minimal 3 program, minimal 3 independen, dan minimal 1 berbayar nominal jelas. Report yang pembayaran atau alasan triager resminya tidak terbaca tidak dihitung sebagai berbayar.
 
 ## Cara pakai
 
 Mulai dari SKILL.md. File itu pintu masuknya, berisi kapan skill dipakai, urutan kerja, gerbang draf dan lampiran, dan peta referensi kelas. Buka file kelas di references hanya yang relevan dengan target, jangan baca semua 11 kelas tiap hunt. File riset berbayar dan negatif adalah bukti fondasi di belakang kartu pola, dibuka saat perlu memeriksa sumber atau contoh penolakan.
 
-Workflow ada di references/workflow.md dan references/workflow-v2-draf-final.md.
+Workflow ada di references/workflow-v2-draf-final.md dan references/workflow.md. Tools per tahap, batas rate, dan kebutuhan pasang ada di references/tools-hunter.md.
+
+## Pasang di Hermes
+
+Clone atau salin folder ini utuh dengan nama paid-report-patterns, SKILL.md dan skill.yaml di root folder, references di bawahnya, path referensi relatif dari root skill. skill.yaml include_in_prompt true. Cek tools Hermes pakai perintah di references/tools-hunter.md sebelum install apa pun, prioritas mitmproxy, asciinema, docker atau podman bila belum ada. Scope tertulis, akun tes, dan gerbang fee submit 0 dolar disiapkan sebelum hunt, skill ini mengumpulkan draf saja dan submit tetap go ahead eksplisit per laporan.
 
 ## Batas yang diketahui
 
@@ -23,3 +27,5 @@ Sebaran platform bias HackerOne, Intigriti dan YesWeHack hampir nol terhitung ka
 ## Gerbang
 
 Fee submit 0 dolar, tidak ada submit tanpa go ahead eksplisit per laporan, PoC wajib jalan di build atau instance asli, rebuttal triager terkuat ditulis dan dikalahkan bukti langsung sebelum draf, reproduksi latest stable resmi, provenance binary atau commit jelas, setup bisa diulang triager, dampak utuh bukan synthetic saja.
+
+Cek sebelum hunt pertama di Hermes: folder skill terbaca, SKILL.md dimuat, satu file referensi kelas bisa dibuka dari path relatif, tools P0 ada atau dicatat belum ada, scope tertulis dan fee submit 0 dolar terbukti, akun tes siap, file catatan cakupan dibuat. Satu saja gagal, perbaiki dulu sebelum hunt, jangan mulai dari scanner.
