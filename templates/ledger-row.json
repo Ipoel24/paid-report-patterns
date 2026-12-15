@@ -1,0 +1,11 @@
+{
+  "program": "NamaProgram",
+  "asset": "api.example.com",
+  "surface": "fetch-url",
+  "actor": "unauth",
+  "pay_signal": "metadata terbaca",
+  "card": "ssrf-kartu-1",
+  "baseline": "url publik normal",
+  "tool": "curl",
+  "rate": "1-per-detik"
+}

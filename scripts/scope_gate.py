@@ -62,6 +62,7 @@ def main():
     parser.add_argument("--fee", type=float, required=True)
     parser.add_argument("--payout-max", type=float, required=True)
     parser.add_argument("--fee-source", required=True)
+    parser.add_argument("--kyc", choices=["none", "free", "paid", "passport", "unknown"], default="unknown")
     parser.add_argument("--state", help="File state hunt yang ditulis saat PASS")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
@@ -75,6 +76,10 @@ def main():
         reasons.append("payout tidak ada atau tidak masuk akal")
     if not scoped:
         reasons.append("target tidak cocok scope file")
+    if args.kyc in ("paid", "passport"):
+        reasons.append("KYC berbayar atau wajib paspor")
+    if args.kyc == "unknown":
+        reasons.append("syarat KYC belum terbukti")
     if not valid_fee_source(args.fee_source.strip()):
         reasons.append("bukti fee harus URL https atau file artefak yang ada")
     result = {
@@ -85,6 +90,7 @@ def main():
         "fee": args.fee,
         "payout_max": args.payout_max,
         "fee_source": args.fee_source,
+        "kyc": args.kyc,
         "reasons": reasons,
     }
     if result["ok"] and args.state:

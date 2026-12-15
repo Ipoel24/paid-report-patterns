@@ -14,7 +14,7 @@ REQUIRED_TOOLS = ["curl", "git", "grep", "python3"]
 REQUIRED_SCRIPTS = [
     "preflight.py", "scope_gate.py", "card_lookup.py", "ledger.py",
     "novelty.py", "novelty_gate.py", "report_scaffold.py",
-    "draft_gate.py", "corpus_index.py",
+    "draft_gate.py", "corpus_index.py", "router.py", "feedback.py",
 ]
 
 

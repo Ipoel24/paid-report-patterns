@@ -21,7 +21,9 @@ Korpus kartu adalah sumber pola dan batas bukti. Script di folder scripts adalah
 
 - scripts/preflight.py sebelum hunt pertama, gagal berarti perbaiki pemasangan dulu.
 - scripts/scope_gate.py sebelum recon aktif, fee bukan 0 atau payout kosong atau target luar scope berarti STOP.
-- scripts/card_lookup.py saat sinyal permukaan muncul, hasilnya kartu relevan plus batas versi rendahnya.
+- scripts/router.py saat permukaan muncul, hasilnya satu file kelas yang dibuka, sinyal bayar, dan sinyal berhenti.
+- scripts/card_lookup.py sesudah router, hasilnya kartu relevan plus batas versi rendahnya.
+- scripts/feedback.py sesudah hasil triager keluar, hasil diterima yang dibunuh gerbang membuat cek gagal dan gerbang wajib diperbaiki.
 - scripts/ledger.py sebelum request aktif pertama dan tiap ganti aktor objek atau state.
 - scripts/novelty.py di jam pertama kandidat, artefaknya diisi hasil pencarian nyata, lalu scripts/novelty_gate.py memeriksa isinya. State hunt dari scope_gate mengikat scope, ledger, dan novelty ke program plus target yang sama, scaffold menolak jalan sebelum novelty PASS.
 - scripts/report_scaffold.py sesudah dampak terbukti, rangka drafnya lahir dari kartu terpilih.

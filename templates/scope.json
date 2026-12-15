@@ -1,0 +1,10 @@
+{
+  "program": "NamaProgram",
+  "platform": "HackerOne",
+  "fee_submit_usd": 0,
+  "fee_source": "https://example.com/program",
+  "payout_max_usd": 1000,
+  "kyc": "free",
+  "targets": ["api.example.com", "*.example.com"],
+  "exclusions": []
+}

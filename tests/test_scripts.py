@@ -42,7 +42,7 @@ class ScriptTests(unittest.TestCase):
                 "scripts/scope_gate.py", "--program", "Contoh",
                 "--target", "https://api.example.com", "--scope-file", str(scope),
                 "--fee", "0", "--payout-max", "1000",
-                "--fee-source", "https://example.com/program",
+                "--fee-source", "https://example.com/program", "--kyc", "free",
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             ledger = Path(folder) / "ledger.jsonl"
@@ -89,7 +89,7 @@ class NegativeTests(unittest.TestCase):
                 result = run(
                     "scripts/scope_gate.py", "--program", "Contoh", "--target", target,
                     "--scope-file", str(scope), "--fee", "0", "--payout-max", "1000",
-                    "--fee-source", fee_source,
+                    "--fee-source", fee_source, "--kyc", "free",
                 )
                 self.assertEqual(result.returncode, 1, scope_text + target + result.stdout)
 
@@ -102,7 +102,7 @@ class NegativeTests(unittest.TestCase):
                 "scripts/scope_gate.py", "--program", "Contoh",
                 "--target", "https://api.example.com", "--scope-file", str(scope),
                 "--fee", "0", "--payout-max", "1000",
-                "--fee-source", "https://example.com/program", "--state", str(state),
+                "--fee-source", "https://example.com/program", "--kyc", "free", "--state", str(state),
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             novelty = Path(folder) / "novelty.md"
@@ -130,3 +130,25 @@ class NegativeTests(unittest.TestCase):
             result = run("scripts/draft_gate.py", str(draft))
             self.assertEqual(result.returncode, 1)
             self.assertIn("HOLD", result.stdout)
+
+
+class RouterFeedbackTests(unittest.TestCase):
+    def test_router_ssrf(self):
+        result = run("scripts/router.py", "link", "preview", "webhook", "metadata", "--json")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["routes"][0]["class"], "ssrf")
+
+    def test_feedback_false_kill_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file_path = Path(folder) / "feedback.jsonl"
+            result = run(
+                "scripts/feedback.py", "add", "--file", str(file_path),
+                "--program", "Contoh", "--class", "ssrf", "--card", "kartu-1",
+                "--outcome", "paid", "--payout", "500", "--gate-verdict", "drop",
+                "--reason", "gerbang terlalu keras",
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            result = run("scripts/feedback.py", "check", "--file", str(file_path))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("GERBANG SALAH", result.stdout)
