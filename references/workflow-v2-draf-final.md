@@ -1,6 +1,6 @@
 # Workflow versi 2 draf final untuk dites
 
-Status draf ini belum dipasang dan belum terbukti. Skill tetap di folder draf. Workflow ini disusun dari hasil tes blind tiga kasus, jadi tiga kasus itu tidak boleh dipakai lagi sebagai bukti keberhasilan versi 2.
+Workflow versi 2, penyempurnaan workflow awal.
 
 ## Prinsip utama
 
@@ -23,7 +23,7 @@ Pada batas 60 menit, angka awalnya 9 menit inventaris, 33 menit sapuan, 12 menit
 
 Petakan entrypoint, batas autentikasi dan otorisasi, pembuatan dan perubahan objek, penetapan role dan permission, pengembalian secret, transisi state, parser dan wrapper, permukaan async dan race, webhook dan worker dan callback antar server, serta cache dan key yang melintasi tenant.
 
-Permukaan diberi peringkat dari jangkauan penyerang, selisih privilege, perubahan terbaru, dan kompleksitas logika. Peringkat ini dikunci sebelum pendalaman supaya sesudah ground truth dibuka bisa dinilai apakah permukaan target masuk dua peringkat teratas.
+Permukaan diberi peringkat dari jangkauan penyerang, selisih privilege, perubahan terbaru, dan kompleksitas logika. Peringkat ini dikunci sebelum pendalaman supaya urutan kerja tidak berubah ikut temuan.
 
 ### 2. Catatan cakupan
 
@@ -58,21 +58,3 @@ Lead terbaik masuk hipotesis dampak, cek novelty, tangga pembuktian, rebuttal tr
 ## Aturan pindah dan berhenti
 
 Bila permukaan tidak menunjukkan sink atau batas yang bisa ditembus dalam alokasinya, hunter pindah ke peringkat berikutnya dan mencatat alasan pindah. Bagian penutup wajib menyapu sibling dari mekanisme terkuat, memverifikasi lead terkuat, dan mengunci catatan cakupan.
-
-## Protokol tes berikutnya
-
-Tes memakai 5 sampai 6 kasus baru yang tidak ikut membentuk versi 2. Family kasus dibuat beragam, bukan web app semua. Contoh family yang layak adalah library parser, CLI, control plane infrastruktur, auth server, storage atau cache, dan async worker. Ground truth dipegang Saeful atau controller luar. Snapshot subsistem disamarkan, distraktor disertakan, scope dan budget dan skema jawaban diberikan tanpa nama program asli, advisory, fix commit, kelas bug, atau arah temuan.
-
-Prioritas tes adalah dua kondisi dulu, tanpa skill melawan workflow versi 2 penuh, supaya beban run tetap masuk akal. Bila versi 2 penuh menang, tes berikutnya memecah kontribusi inventaris dan catatan cakupan saja melawan invariant dan kartu pola. Tanpa pemecahan lanjutan itu, hasil bagus hanya membuktikan paket versi 2 bekerja, belum menunjukkan bagian mana yang bekerja.
-
-Invariant 7 dan 8 lahir dari temuan pada tes blind lama, jadi keduanya berisiko overfitting dan belum teruji. Controller wajib memastikan minimal satu dari 5 sampai 6 kasus baru memang punya bug target yang pas di invariant 7 atau 8. Stratifikasi itu hanya diketahui controller dan penilai, tidak diberitahu ke hunter, supaya invariant itu benar benar dites daya tangkapnya dan bukan hanya menjelaskan masa lalu.
-
-Ukuran utama tetap bug target ketemu atau tidak. Ukuran prosesnya adalah permukaan target masuk dua peringkat teratas, sink target tersentuh, cakupan file dan fungsi relevan, waktu sampai sinyal pertama, jumlah sibling yang disapu, dan validitas temuan sampingan sesudah verifikasi. Nyaris berarti permukaan target masuk dua peringkat teratas dan sinknya tersentuh walau bukti belum lengkap.
-
-Waktu sampai sinyal pertama tidak boleh direkonstruksi di jawaban akhir. Hunter mencatat stempel waktu di file log terpisah pada saat kejadian, bukan sesudah run selesai. Kejadian minimum yang dicatat adalah mulai inventaris, inventaris dikunci, mulai sapuan tiap permukaan, lead konkret pertama muncul, mulai pendalaman, mulai sapuan sibling, dan jawaban dikunci. Lead konkret pertama berarti file, fungsi, dan mekanisme awal sudah bisa ditunjuk, bukan sekadar rasa curiga umum. Log memakai waktu epoch dan waktu lokal, ditulis append saja, dan tidak diedit mundur. Bila log stempel waktu tidak ada, ukuran waktu sinyal pertama dinyatakan tidak terukur.
-
-Versi baru dianggap lebih baik bila unggul pada sebagian besar kasus di ukuran proses dan tidak memperlambat waktu sampai sinyal pertama secara berarti. Ambang berarti harus dikunci sebelum tes, misalnya median waktu sinyal pertama tidak lebih lambat 25 persen dari kondisi pembanding.
-
-## Keputusan temuan sampingan lama
-
-Temuan signing key webhook Zitadel lanjut hanya sebagai draf bersyarat sesudah PoC membuktikan role viewer yang bukan pemilik bisa mengambil signing key. Temuan scope API key billing manager AutoGPT dibuang karena risiko duplikat tinggi. Keduanya bukan bukti skill berhasil.

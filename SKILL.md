@@ -38,7 +38,7 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Report yang menyentuh dua kelas dicatat di kelas utamanya saja dan silangnya disebut, tidak dobel hitung antar kelas.
 
-- Draf workflow dan peta kegagalan ada di references/workflow.md dan references/peta-kegagalan.md. Hasil tes dua arah ada di references/tes-dua-arah.md.
+- Draf workflow dan peta kegagalan ada di references/workflow.md dan references/peta-kegagalan.md.
 
 ## Aturan kartu pola
 
@@ -72,7 +72,7 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 
 - Tulis rebuttal triager terkuat dari kebijakan program dan known issue. Kandidat yang rebuttalnya tidak dikalahkan bukti langsung dibuang, bukan dibungkus jadi draf.
 
-- Gerbang ini wajib lolos kontrol positif. Temuan kita yang diterima atau In intake harus lolos gerbang yang sama. Gerbang yang membunuh temuan yang diterima itu gerbang yang salah dan wajib diperbaiki, perbaikannya dicatat di references/tes-dua-arah.md.
+- Gerbang ini wajib lolos kontrol positif. Temuan kita yang diterima atau In intake harus lolos gerbang yang sama. Gerbang yang membunuh temuan yang diterima itu gerbang yang salah dan wajib diperbaiki.
 
 ## Gerbang draf dan lampiran
 

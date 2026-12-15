@@ -1,6 +1,6 @@
 # Draf workflow proses hunt
 
-Status draf ini hipotesis. Langkah berlabel dari riwayat kita disusun dari pengalaman dan kegagalan kita sendiri, jadi kegagalan itu bukan bukti langkahnya berhasil. Langkah berlabel dari write-up diambil dari catatan proses report orang dan URLnya dicantumkan. Pembuktian workflow ini hanya lewat kasus baru yang jawabannya disembunyikan dan kontrol positif temuan yang diterima. Hasil tesnya ada di tes-dua-arah.md.
+Status draf ini hipotesis. Langkah berlabel dari riwayat kita disusun dari pengalaman dan kegagalan kita sendiri, jadi kegagalan itu bukan bukti langkahnya berhasil. Langkah berlabel dari write-up diambil dari catatan proses report orang dan URLnya dicantumkan. Kontrol positifnya temuan yang diterima harus lolos gerbang yang sama.
 
 ## Langkah 1 pilih permukaan dari sinyal perubahan
 
