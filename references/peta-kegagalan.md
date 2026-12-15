@@ -34,6 +34,10 @@ Laporan lama sudah mencakup kredensial cloud backend secara umum, bukan hanya se
 
 Kerja belasan jam berakhir duplikat advisory yang sudah ada. Langkah yang bisa mencegah, langkah 4 gerbang novelty di jam pertama sebelum pembuktian dalam. Gerbang ini memang lahir dari kegagalan ini, jadi kecocokannya retrospektif.
 
+## Vendure Informative dan Solr Not Applicable 15 Des 2026
+
+Dua laporan mati payout 0 di hari yang sama. Pelajaran gabungannya bukti mekanisme dan PoC lokal saja tidak cukup bila triager tidak bisa mengulang temuan dari setup bersih di latest stable resmi. Provenance binary atau commit yang tidak jelas, setup yang menyisakan tebakan, dan dampak yang berhenti di bukti synthetic membuat laporan dibaca sebagai belum terbukti menembus batas, walau mekanismenya benar di mesin kita. Langkah yang bisa mencegah, gerbang draf dan lampiran di SKILL.md. Reproduksi latest stable resmi, provenance binary atau commit jelas, setup lengkap bisa diulang triager, ekstraksi atau dampak utuh bukan synthetic saja, dan draf lama diaudit ulang lawan gerbang ini sebelum submit.
+
 ## Pembanding negatif access control 15 Des 2026
 
 Lima belas kasus ditolak, duplikat, informative, atau rejected diringkas di references/riset-access-control-negatif-2026-12-15.md. Pelajaran yang masuk workflow adalah buktikan objeknya privat menurut model produk, bukan cuma tersembunyi dari UI. Buktikan hasil akhir data atau aksi terlarang, bukan cuma beda perilaku jalur. Buktikan kunci atau token dipakai di luar fungsi publiknya. Baca peta izin resmi program sebelum mengklaim role sempit, karena role yang dipercaya administrator memutus eskalasi. Cek kontrol manual sesudah aksi dan prasyarat rekayasa sosial sebelum draf.

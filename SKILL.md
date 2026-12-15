@@ -1,10 +1,10 @@
 # Paid Report Patterns
 
-Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed di bugbounty.wiki dan dicek ke report aslinya. Angkatan pertama hanya tiga kelas. Kelas lain belum dikerjakan dan tidak boleh dikarang isinya. Perdalamatan 15 Des 2026 menyelesaikan access control dulu, fondasi berbayar kelas itu masuk rentang 30 sampai 50 report dengan 15 pembanding negatif, sumbernya diperluas ke Bugcrowd selain bugbounty.wiki dan HackerOne. Info disclosure selesai dengan standar sama, tambahan 18 report berbayar dan 13 pembanding negatif, sumber diperluas ke Google VRP, Bugcrowd, Microsoft, dan YesWeHack. Business logic selesai dengan standar sama, tambahan 19 report berbayar dan 12 pembanding negatif kuat. Tiga kelas awal selesai diperdalam satu satu. Skill belum dipasang global.
+Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed di bugbounty.wiki dan dicek ke report aslinya. Sesi 1 pada 15 Des 2026 memperdalam tiga kelas awal access control, info disclosure, dan business logic sampai fondasinya 114 report berbayar plus 40 pembanding negatif, sumbernya lintas HackerOne, Bugcrowd, Google VRP, Microsoft, dan YesWeHack. Sesi 2 pada hari yang sama menambah tiga kelas baru satu satu dengan standar sama. Auth bypass 35 report berbayar dari 21 program dan 12 pembanding negatif. SSRF 36 report berbayar dari 17 program dan 13 pembanding negatif, isinya 7 report individual plus 6 kasus kebijakan program yang ditandai jelas. RCE 33 report berbayar dari 20 program dan 12 pembanding negatif. Fondasi total sekarang 218 report berbayar plus 77 pembanding negatif buat enam kelas. Kelas di luar enam ini belum dikerjakan dan tidak boleh dikarang isinya. Skill belum dipasang global.
 
 ## Kapan dipakai
 
-- Pakai saat kandidat hunt muncul dan kelasnya salah satu dari tiga kelas di bawah. Baca file referensi kelas itu saja, jangan baca semuanya.
+- Pakai saat kandidat hunt muncul dan kelasnya salah satu dari enam kelas di bawah. Baca file referensi kelas itu saja, jangan baca semuanya.
 
 - Pakai saat menulis rebuttal triager. Kartu pola kuat menunjukkan bentuk bukti yang pernah dibayar untuk pola yang sama dan batas harga yang pernah diberikan.
 
@@ -19,6 +19,14 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 - Info disclosure ada di references/info-disclosure.md. Catatan prosesnya di references/proses-info-disclosure.md. Pola lemah dan tersaring di references/cadangan-info-disclosure.md.
 
 - Business logic ada di references/business-logic.md. Catatan prosesnya di references/proses-business-logic.md. Pola lemah dan tersaring di references/cadangan-business-logic.md.
+
+- Auth bypass ada di references/auth-bypass.md. Risetnya di references/riset-auth-bypass-berbayar-2026-12-15.md dan references/riset-auth-bypass-negatif-2026-12-15.md. Batasnya menembus autentikasi itu sendiri, beda dari access control yang usernya sudah login sah lalu keluar dari haknya.
+
+- SSRF ada di references/ssrf.md. Risetnya di references/riset-ssrf-berbayar-2026-12-15.md dan references/riset-ssrf-negatif-2026-12-15.md.
+
+- RCE ada di references/rce.md. Risetnya di references/riset-rce-berbayar-2026-12-15.md dan references/riset-rce-negatif-2026-12-15.md.
+
+- Report yang menyentuh dua kelas dicatat di kelas utamanya saja dan silangnya disebut, tidak dobel hitung antar kelas.
 
 - Draf workflow dan peta kegagalan ada di references/workflow.md dan references/peta-kegagalan.md. Hasil tes dua arah ada di references/tes-dua-arah.md.
 
@@ -55,6 +63,20 @@ Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report 
 - Tulis rebuttal triager terkuat dari kebijakan program dan known issue. Kandidat yang rebuttalnya tidak dikalahkan bukti langsung dibuang, bukan dibungkus jadi draf.
 
 - Gerbang ini wajib lolos kontrol positif. Temuan kita yang diterima atau In intake harus lolos gerbang yang sama. Gerbang yang membunuh temuan yang diterima itu gerbang yang salah dan wajib diperbaiki, perbaikannya dicatat di references/tes-dua-arah.md.
+
+## Gerbang draf dan lampiran
+
+Gerbang ini masuk 15 Des 2026 sesudah Vendure Informative dan Solr Not Applicable, keduanya payout 0. Mekanisme yang benar saja tidak cukup. Draf yang buktinya tidak bisa diulang triager dari nol akan mati di intake walau bugnya nyata.
+
+- Reproduksi wajib di latest stable resmi produknya. Versi lama, branch master, atau build tidak resmi hanya boleh jadi catatan tambahan, bukan bukti utama. Sebut versi persis yang diuji dan tanggal rilisnya bila terbaca.
+
+- Provenance binary atau commit wajib jelas. Tulis sumber unduhan atau commit persisnya, cara buildnya bila build sendiri, dan config yang dipakai. Config default adalah patokan. Config nondefault yang jadi prasyarat ditulis di depan, bukan disembunyikan di lampiran.
+
+- Setup wajib lengkap dan bisa diulang triager tanpa menebak. Langkah dari instalasi bersih sampai PoC jalan ditulis urut, termasuk akun uji, data uji, dan perintah persisnya. Lampiran adalah bukti pendukung, bukan pengganti langkah reproduksi di badan draf.
+
+- Ekstraksi atau dampak wajib utuh, bukan synthetic saja. Bukti berhenti di penanda buatan, record uji, atau respons mekanis tanpa data atau aksi nyata di baliknya dinilai belum menembus batas. Tunjukkan hasil akhir yang melintasi batas kepercayaan, dengan data uji milik sendiri dan tanpa mengambil data pengguna asli.
+
+- Draf lama wajib diaudit ulang lawan gerbang ini sebelum submit. Draf yang belum reproduksi latest stable resmi, provenance belum jelas, setup belum bisa diulang, atau dampaknya masih synthetic ditahan dan diperbaiki dulu, bukan dikirim berharap triager memaklumi.
 
 ## Websites
 
