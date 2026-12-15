@@ -4,7 +4,7 @@ Tools melayani workflow, bukan menggantikannya. Inventaris permukaan dan catatan
 
 ## Aturan aman pakai semua tahap
 
-Scope tertulis dulu, baru tool jalan. Host di luar scope tidak disentuh walau muncul di hasil recon. Batas program menang atas batas tool. Patokan konservatif 1 sampai 5 request per detik per host, concurrency 2 sampai 5, satu host aktif dalam satu waktu, berhenti saat 429 atau 403 beruntun. Header identifikasi sesuai aturan program dan dicatat di catatan cakupan.
+Scope tertulis dulu, baru tool jalan. Host di luar scope tidak disentuh walau muncul di hasil recon. Batas program menang atas batas tool. Patokan konservatif default 1 request per detik per host, naik ke 5 hanya API atau recon pasif yang aturan programnya jelas mengizinkan, concurrency 2 sampai 5, satu host aktif dalam satu waktu, berhenti saat 429 atau 403 beruntun. Header identifikasi sesuai aturan program dan dicatat di catatan cakupan.
 
 Dilarang brute force, credential stuffing, password spraying, DoS, scanner agresif ke produksi, nuclei semua template, ffuf wordlist besar, sqlmap dump, dalfox massal, hashcat ke hash orang lain. Tool yang bisa agresif hanya mode sempit satu target satu parameter sesudah hipotesis manual. Akun tes sendiri saja, lintas akun hanya dua dummy sendiri, data pengguna asli tidak diambil.
 
@@ -41,3 +41,7 @@ Prioritas install bila belum ada di Hermes: mitmproxy, asciinema, docker atau po
 ## Kebutuhan non tools
 
 Scope tertulis satu program, host dan repo in scope, out of scope, aturan scanner, batas rate, header wajib, kelas dilarang, safe harbour. Gerbang fee submit 0 dolar terbukti dari form login sebelum predive, KYC gratis hanya sesudah temuan layak submit. Akun tes solo dulu, dua dummy sendiri hanya bila kelasnya butuh lintas akun dan disetujui, password tes tidak masuk chat atau laporan. Catatan cakupan sel per charter, hipotesis dampak satu kalimat, rebuttal triager, kalimat bayar. Bukti latest stable, provenance, setup bisa diulang, dampak utuh. Slot submit dan go ahead eksplisit per laporan gerbang terakhir, skill ini mengumpulkan draf saja. Ruang disk dan RAM instance uji plus bersih bersih sesudah zonk.
+
+## Health check sebelum hunt
+
+Enam cek, catat keluaran persisnya di catatan cakupan. curl ke host in scope yang diizinkan membuktikan egress dan TLS. dig membuktikan DNS. python3 membuktikan script PoC bisa jalan. rg membuktikan pencarian kode lokal. subfinder atau httpx membuktikan recon pasif, fallbacknya dig dan curl manual. proxy mitmproxy, Caido, atau Burp membuktikan traffic akun tes bisa direkam, fallbacknya curl verbose diredaksi. Tool gagal bukan alasan berhenti total, fallback manualnya yang dipakai dan dicatat. Scanner tidak pernah jadi health check.

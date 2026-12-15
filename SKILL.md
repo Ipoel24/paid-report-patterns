@@ -1,6 +1,20 @@
+---
+name: paid-report-patterns
+description: Hunter bug bounty mode dalam dari pola report terbukti berbayar, recon mapping, workflow charter cakupan, rebuttal triager, dan gerbang draf. Pakai saat memilih program, recon, hunt permukaan terautentikasi atau kode, menilai kandidat, variant hunt, dan menyiapkan draf. Fee submit 0 dolar, draf saja tanpa go ahead eksplisit per laporan.
+---
+
 # Paid Report Patterns
 
 Skill ini menyimpan pola bug yang terbukti pernah dibayar, disaring dari report disclosed dan dicek ke report aslinya, plus workflow hunt mode dalam. Fondasi sesudah audit status bayar per report 15 Des 2026 adalah 373 report unik terbukti berbayar plus 138 pembanding negatif buat sebelas kelas. Rinciannya access control 30, info disclosure 36, business logic 25, auth bypass 35, SSRF 36, RCE 33, SQL injection 36, XSS dan client side 39, file upload dan path traversal 35, race condition 32, crypto dan token 36. Report tidak terbukti bayar hanya bukti mekanisme dan tidak ikut hitungan. Kartu pola adalah oracle familiar buat variant hunt dan bentuk bukti, bukan pintu masuk yang menentukan permukaan pertama, supaya hunter tidak terkurung bug lama.
+
+## Kontrak runtime dan ledger request
+
+Gerbang kualifikasi program di atas segalanya. Payout program harus ada dan fee submit harus 0 dolar alias submit gratis, fee di atas 0 atau tanpa payout berarti berhenti sebelum recon. Sebelum hunt pertama di agent mana pun, jalankan preflight dan catat hasilnya. Semua path referensi relatif yang disebut SKILL.md ini ada filenya, satu file referensi kelas dan references/recon-mapping.md bisa dibuka, satu tool recon ringan jalan dan keluarannya terbaca. Satu saja gagal, berhenti dan perbaiki pemasangan dulu, jangan hunt dari ingatan dan jangan mengaku kartu pola sudah dibaca.
+
+Satu permukaan aktif hanya membuka satu file kelas yang relevan. Sebelum request aktif pertama ke permukaan itu, tulis satu baris ledger di catatan cakupan berisi program, aset dan scope, permukaan, aktor dan sel otorisasi atau state, sinyal bayar yang diharapkan, kartu atau invariant yang dipakai, baseline normal, waktu, tool, rate, dan id bukti. Baris itu kosong berarti request belum boleh jalan. Request berikutnya yang mengubah aktor, objek, atau state wajib baris ledger baru.
+
+Dua puluh menit pertama hunt wajib menghasilkan artefak nyata, charter satu halaman, matriks otorisasi atau inventaris permukaan, snapshot permukaan, dan catatan cakupan. Belum ada artefak berarti masih membaca, bukan hunt, persempit program atau permukaan sampai artefaknya bisa dibuat.
+
 
 ## Kapan dipakai
 
