@@ -4,11 +4,11 @@ Calon skill hunter dari pola report bug bounty yang benar benar dibayar, plus pe
 
 ## Fondasi
 
-396 report berbayar plus 138 pembanding negatif buat 11 kelas, checkpoint 15 Des 2026.
+390 report berbayar plus 138 pembanding negatif buat 11 kelas, total sementara checkpoint 15 Des 2026. Angka ini turun 6 dari 396 karena audit status bayar access control saja, yang sekarang terhitung 30 report unik terbukti berbayar. Kelas lain belum diaudit status bayar per report, jadi total ini bukan klaim final.
 
 Access control, info disclosure, business logic, auth bypass, SSRF, RCE, SQL injection, XSS dan client side, file upload dan path traversal, race condition, crypto dan token.
 
-Tiap kelas targetnya 30 sampai 50 report berbayar plus 10 sampai 15 pembanding negatif. Kartu pola kuat hanya naik bila muncul di minimal 5 report, minimal 3 program, minimal 3 independen, dan minimal 1 berbayar nominal jelas. Report yang payout atau alasan triager resminya tidak terbaca tidak dihitung.
+Tiap kelas targetnya 30 sampai 50 report berbayar plus 10 sampai 15 pembanding negatif. Kartu pola kuat hanya naik bila muncul di minimal 5 report, minimal 3 program, minimal 3 independen, dan minimal 1 berbayar nominal jelas. Report yang pembayaran atau alasan triager resminya tidak terbaca tidak dihitung sebagai berbayar. Di access control, 10 report kartu awal berstatus tidak terbukti bayar dan hanya dipakai sebagai bukti mekanisme.
 
 ## Cara pakai
 

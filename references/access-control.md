@@ -1,21 +1,25 @@
 # Access control
 
-Kartu di file ini lolos syarat kuat. Tiap kartu dicek ke minimal 5 report asli dari minimal 3 program berbeda, minimal 1 berbayar dengan nominal jelas, rentang nominal dicatat, dan URL report dicantumkan. Pola dua akun dan pola IDOR atau BOLA tidak masuk file ini. Pola itu ada di file cadangan.
+Kartu 1 sampai 3 di file ini adalah kartu pola utama. Tiap kartu dicek ke 6 report asli dari minimal 3 program berbeda dan URL report dicantumkan, tetapi status bayarnya tidak seragam. Dari 18 report kartu awal, hanya 7 berstatus nominal jelas, 1 dibayar dengan nominal tersembunyi, dan 10 tidak terbukti bayar dari sumber yang dibaca, termasuk NASA yang dinyatakan tanpa bounty tunai. Report tidak terbukti bayar tetap dicantumkan sebagai bukti mekanisme, tetapi tidak ikut hitungan report berbayar kelas ini.
+
+Pola cadangan 4 sampai 6 hasil perdalaman ada di bagian bawah file ini. Masing masing baru ditopang 4 report, di bawah syarat kartu kuat minimal 5 report, jadi statusnya pola cadangan dan tidak boleh disebut kartu kuat.
+
+Hitungan unik terbukti berbayar kelas ini adalah 30 report persis. Rinciannya 8 report kartu awal yang terbukti bayar, 18 report riset tambahan, dan 4 report cadangan lemah, yaitu Vercel, Nextcloud bot, WordPress o2, dan HackerOne Confluence. Pola dua akun dan pola IDOR atau BOLA tidak masuk file ini. Pola itu ada di file cadangan.
 
 Sumber kelas: https://bugbounty.wiki/class/access-control dan lessonnya https://bugbounty.wiki/lessons/access-control
 
 ## Kartu 1. Endpoint sensitif bisa dicapai anonim atau orang luar karena cek auth hilang atau hanya di lapisan luar
 
-Bukti: 6 report, 6 program. Shopify, Google, Snapchat, CIRCL Lookyloo, NASA, GeoServer. Nominal jelas yang terbaca 3.100 dolar AS sampai 15.000 dolar AS. Report NASA dinyatakan tanpa bounty tunai. Report Lookyloo dan GeoServer tidak menyebut nominal di sumber yang dibaca.
+Bukti: 6 report, 6 program. Shopify, Google, Snapchat, CIRCL Lookyloo, NASA, GeoServer. Status bayar 3 nominal jelas dengan rentang 3.100 dolar AS sampai 15.000 dolar AS, dan 3 tidak terbukti bayar. Report NASA dinyatakan tanpa bounty tunai. Report Lookyloo dan GeoServer tidak menunjukkan pembayaran di sumber yang dibaca.
 
 Report yang dibaca:
 
-1. Shopify Checkout Blocks, 3.100 dolar AS. Rute staff dilindungi aturan edge berbasis awalan URL, lalu handler yang sama menjawab anonim lewat URL data framework. https://bugbounty.wiki/r/shopify-unauthenticated-access-to-checkout-blocks-employee-only-endpoints-expo
-2. Google panel admin internal, 13.337 dolar AS. Panel internal menerima submit login kosong dan bisa dicapai lewat proxy yang dipercaya jaringan internal. https://bugbounty.wiki/r/google-bypassing-googles-authentication-to-access-their-internal-admin-panels
-3. Snapchat Jenkins produksi, 15.000 dolar AS. Instance publik menerima login akun Google mana pun tanpa cek keanggotaan organisasi, lalu membuka token dan konsol script. https://bugbounty.wiki/r/snapchat-open-prod-jenkins-instance
-4. CIRCL Lookyloo, nominal tidak disebut. Handler pembuat capture privat tidak mengecek sesi, kepemilikan, maupun status privat yang sudah ada, lalu menerbitkan seed akses ke pemegang UUID. https://bugbounty.wiki/r/writeups-an-unauthenticated-admin-route-in-lookyloo-exposed-every-private-captu
-5. NASA GeoServer, tanpa bounty tunai. Konsol admin dan operasi discovery meminta auth, tetapi operasi pengambil data dan skema menjawab anonim. https://bugbounty.wiki/r/writeups-how-i-pulled-1-14-million-records-from-a-nasa-server-without-any-login
-6. GeoServer OGC API Styles, nominal tidak disebut. Operasi ubah dan hapus style berjalan anonim, padahal operasi setara di REST API khusus admin. https://bugbounty.wiki/r/geoserver-geoserver-geoserver-two-chained-flaws-unauthenticated-style-planting-stored-xss
+1. Shopify Checkout Blocks, status bayar nominal jelas 3.100 dolar AS. Rute staff dilindungi aturan edge berbasis awalan URL, lalu handler yang sama menjawab anonim lewat URL data framework. https://bugbounty.wiki/r/shopify-unauthenticated-access-to-checkout-blocks-employee-only-endpoints-expo
+2. Google panel admin internal, status bayar nominal jelas 13.337 dolar AS. Panel internal menerima submit login kosong dan bisa dicapai lewat proxy yang dipercaya jaringan internal. https://bugbounty.wiki/r/google-bypassing-googles-authentication-to-access-their-internal-admin-panels
+3. Snapchat Jenkins produksi, status bayar nominal jelas 15.000 dolar AS. Instance publik menerima login akun Google mana pun tanpa cek keanggotaan organisasi, lalu membuka token dan konsol script. https://bugbounty.wiki/r/snapchat-open-prod-jenkins-instance
+4. CIRCL Lookyloo, status bayar tidak terbukti. Handler pembuat capture privat tidak mengecek sesi, kepemilikan, maupun status privat yang sudah ada, lalu menerbitkan seed akses ke pemegang UUID. https://bugbounty.wiki/r/writeups-an-unauthenticated-admin-route-in-lookyloo-exposed-every-private-captu
+5. NASA GeoServer, status bayar tidak terbukti, dinyatakan tanpa bounty tunai. Konsol admin dan operasi discovery meminta auth, tetapi operasi pengambil data dan skema menjawab anonim. https://bugbounty.wiki/r/writeups-how-i-pulled-1-14-million-records-from-a-nasa-server-without-any-login
+6. GeoServer OGC API Styles, status bayar tidak terbukti. Operasi ubah dan hapus style berjalan anonim, padahal operasi setara di REST API khusus admin. https://bugbounty.wiki/r/geoserver-geoserver-geoserver-two-chained-flaws-unauthenticated-style-planting-stored-xss
 
 Root cause: cek identitas atau keanggotaan tidak ada di handler yang melakukan aksi, atau cek hanya hidup di aturan URL, nama path, jaringan, dan penyedia login. Handler percaya begitu request sampai kepadanya. Varian pentingnya adalah representasi URL kedua, operasi sibling yang lupa dikunci, dan login pihak ketiga yang membuktikan identitas tanpa membuktikan keanggotaan.
 
@@ -38,16 +42,16 @@ Daftar cek varian:
 
 ## Kartu 2. Jalur sibling atau jalur alternatif melewati cek yang ada di jalur utama
 
-Bukti: 6 report, 5 program. GitHub, Solidus, django CMS, Jenkins, HackerOne. Nominal jelas yang terbaca 10.000 dolar AS sampai 25.000 dolar AS.
+Bukti: 6 report, 5 program. GitHub, Solidus, django CMS, Jenkins, HackerOne. Status bayar 3 nominal jelas dengan rentang 10.000 dolar AS sampai 25.000 dolar AS, dan 3 tidak terbukti bayar dari sumber yang dibaca.
 
 Report yang dibaca:
 
-1. GitHub fork collaboration, 20.000 dolar AS dan 10.000 dolar AS untuk dua bug terkait. Pembuatan pull request menolak pemberian akses tulis, tetapi pengeditan lewat REST dan GraphQL menerima perubahan yang sama. https://bugbounty.wiki/r/github-messing-with-github-s-fork-collaboration-for-fun-and-profit
-2. GitHub pull request inputs, 25.000 dolar AS. Pembuatan menolak base berupa commit hash, pengeditan menerimanya, lalu workflow tepercaya berjalan dengan secret repo induk. https://bugbounty.wiki/r/github-stealing-arbitrary-github-actions-secrets
-3. Solidus solidus_admin, nominal tidak jelas di sumber yang dibaca. Admin lama dan API membuang field password tanpa izin khusus, aksi simpan alamat di admin baru menerimanya. https://bugbounty.wiki/r/solidus-ghsa-rw5f-incomplete-fix-solidus-admin-address-save-lets-user-managers
-4. django CMS, nominal tidak disebut. Form edit melindungi flag superuser, endpoint ganti password terpisah tetap bisa dipakai admin delegasi terhadap superuser. https://bugbounty.wiki/r/django-cms-django-cms-delegated-django-cms-administrators-can-take-over-superuser-accounts
-5. Jenkins MCP Server Plugin, nominal tidak disebut. Tool getQueueItem tidak mengecek izin Item Read yang seharusnya membatasi detail antrean job. https://bugbounty.wiki/r/jenkins-missing-permission-check-in-mcp-server-plugin-security-3906
-6. HackerOne export zip, 12.500 dolar AS. Lampiran yang sudah dicabut dari thread tetap ikut terpaket di arsip export. https://bugbounty.wiki/r/security-internal-attachments-can-be-exported-via-export-as-zip-feature
+1. GitHub fork collaboration, status bayar nominal jelas 20.000 dolar AS dan 10.000 dolar AS untuk dua bug terkait. Pembuatan pull request menolak pemberian akses tulis, tetapi pengeditan lewat REST dan GraphQL menerima perubahan yang sama. https://bugbounty.wiki/r/github-messing-with-github-s-fork-collaboration-for-fun-and-profit
+2. GitHub pull request inputs, status bayar nominal jelas 25.000 dolar AS. Pembuatan menolak base berupa commit hash, pengeditan menerimanya, lalu workflow tepercaya berjalan dengan secret repo induk. https://bugbounty.wiki/r/github-stealing-arbitrary-github-actions-secrets
+3. Solidus solidus_admin, status bayar tidak terbukti. Admin lama dan API membuang field password tanpa izin khusus, aksi simpan alamat di admin baru menerimanya. https://bugbounty.wiki/r/solidus-ghsa-rw5f-incomplete-fix-solidus-admin-address-save-lets-user-managers
+4. django CMS, status bayar tidak terbukti. Form edit melindungi flag superuser, endpoint ganti password terpisah tetap bisa dipakai admin delegasi terhadap superuser. https://bugbounty.wiki/r/django-cms-django-cms-delegated-django-cms-administrators-can-take-over-superuser-accounts
+5. Jenkins MCP Server Plugin, status bayar tidak terbukti. Tool getQueueItem tidak mengecek izin Item Read yang seharusnya membatasi detail antrean job. https://bugbounty.wiki/r/jenkins-missing-permission-check-in-mcp-server-plugin-security-3906
+6. HackerOne export zip, status bayar nominal jelas 12.500 dolar AS. Lampiran yang sudah dicabut dari thread tetap ikut terpaket di arsip export. https://bugbounty.wiki/r/security-internal-attachments-can-be-exported-via-export-as-zip-feature
 
 Root cause: satu keputusan akses diimplementasikan berkali kali di permukaan berbeda dan salinannya menyimpang. Permukaan itu bisa create lawan edit, UI lawan REST lawan GraphQL, admin lama lawan admin baru, form lawan endpoint aksi, tampilan thread lawan export, dan tool MCP lawan UI utama. Cek yang benar di satu jalur memberi rasa aman palsu.
 
@@ -70,16 +74,16 @@ Daftar cek varian:
 
 ## Kartu 3. Role sempit, scope sempit, atau token sempit ternyata membawa izin yang lebih luas
 
-Bukti: 6 report, 4 program. Shopify, Nextcloud, Jenkins, GitHub. Nominal jelas yang terbaca 25.000 dolar AS dari report GitHub. Report Shopify dinyatakan dibayar tetapi nominalnya disembunyikan. Report Nextcloud dan Jenkins di kartu ini tidak memberi nominal jelas di sumber yang dibaca, jadi rentang kartu ini hanya bertumpu pada satu angka pasti dan harus dibaca apa adanya.
+Bukti: 6 report, 4 program. Shopify, Nextcloud, Jenkins, GitHub. Status bayar 1 nominal jelas sebesar 25.000 dolar AS dari report GitHub, 1 dibayar dengan nominal tersembunyi dari Shopify, dan 4 tidak terbukti bayar dari sumber yang dibaca. Rentang nominal kartu ini hanya bertumpu pada satu angka pasti dan harus dibaca apa adanya.
 
 Report yang dibaca:
 
-1. Shopify Theme Access, dibayar dengan nominal disembunyikan. Password yang didokumentasikan khusus tema ternyata membawa scope baca pengguna dan membuka data staff. https://bugbounty.wiki/r/shopify-theme-access-passwords-could-read-staff-member-pii-through-the-admin-a
-2. Nextcloud delegated admin API, nominal tidak jelas. Admin delegasi khusus API bisa menambahkan grupnya ke Team Folder mana pun karena cek berhenti di level admin pemanggil, bukan hak mengelola folder itu. https://bugbounty.wiki/r/nextcloud-critical-broken-access-control-api-only-delegated-admin-can-enumerate
-3. Nextcloud subadmin, nominal tidak diungkap. Penjaga target admin memakai fungsi yang bergantung pada IP peminta, sehingga subadmin dari luar rentang tepercaya bisa mereset password admin. https://bugbounty.wiki/r/nextcloud-subadmin-admin-takeover-when-allowed-admin-ranges-is-set-sub
-4. Jenkins OpenText Application Automation Tools Plugin, nominal tidak disebut. Pengguna Overall Read bisa mengenumerasi server dan workspace dari konfigurasi global karena endpointnya tanpa cek izin. https://bugbounty.wiki/r/jenkins-missing-permission-checks-in-opentext-application-automation-tools-plu-security-3952
-5. Jenkins GitLab Branch Source Plugin, nominal tidak disebut. Pengguna Item Read bisa memakai endpoint tanpa cek untuk terhubung ke server GitLab terkonfigurasi dan mengenumerasi path proyek. https://bugbounty.wiki/r/jenkins-missing-permission-checks-in-gitlab-branch-source-plugin-allow-enumera
-6. GitHub Actions, 25.000 dolar AS. Job dari pull request fork berjalan dengan token repo induk sehingga pihak tanpa izin commit bisa menulis ke branch utama yang tidak terproteksi. https://bugbounty.wiki/r/github-gain-write-permission-of-repositories-with-a-bug-in-github-actions
+1. Shopify Theme Access, status bayar dibayar nominal tersembunyi. Password yang didokumentasikan khusus tema ternyata membawa scope baca pengguna dan membuka data staff. https://bugbounty.wiki/r/shopify-theme-access-passwords-could-read-staff-member-pii-through-the-admin-a
+2. Nextcloud delegated admin API, status bayar tidak terbukti. Admin delegasi khusus API bisa menambahkan grupnya ke Team Folder mana pun karena cek berhenti di level admin pemanggil, bukan hak mengelola folder itu. https://bugbounty.wiki/r/nextcloud-critical-broken-access-control-api-only-delegated-admin-can-enumerate
+3. Nextcloud subadmin, status bayar tidak terbukti. Penjaga target admin memakai fungsi yang bergantung pada IP peminta, sehingga subadmin dari luar rentang tepercaya bisa mereset password admin. https://bugbounty.wiki/r/nextcloud-subadmin-admin-takeover-when-allowed-admin-ranges-is-set-sub
+4. Jenkins OpenText Application Automation Tools Plugin, status bayar tidak terbukti. Pengguna Overall Read bisa mengenumerasi server dan workspace dari konfigurasi global karena endpointnya tanpa cek izin. https://bugbounty.wiki/r/jenkins-missing-permission-checks-in-opentext-application-automation-tools-plu-security-3952
+5. Jenkins GitLab Branch Source Plugin, status bayar tidak terbukti. Pengguna Item Read bisa memakai endpoint tanpa cek untuk terhubung ke server GitLab terkonfigurasi dan mengenumerasi path proyek. https://bugbounty.wiki/r/jenkins-missing-permission-checks-in-gitlab-branch-source-plugin-allow-enumera
+6. GitHub Actions, status bayar nominal jelas 25.000 dolar AS. Job dari pull request fork berjalan dengan token repo induk sehingga pihak tanpa izin commit bisa menulis ke branch utama yang tidak terproteksi. https://bugbounty.wiki/r/github-gain-write-permission-of-repositories-with-a-bug-in-github-actions
 
 Root cause: cek berhenti di level yang terlalu kasar. Server bertanya apakah pemanggil punya badge admin, token, atau izin baca umum, lalu berhenti. Server tidak bertanya apakah badge itu mencakup aksi, scope, folder, target, atau repo yang sedang disentuh. Bentuk lain adalah scope ekstra yang ikut diterbitkan sejak awal dan token job yang mewarisi izin repo induk.
 
@@ -104,23 +108,44 @@ Daftar cek varian:
 
 Riset tambahan ada di references/riset-access-control-berbayar-2026-12-15.md dan references/riset-access-control-negatif-2026-12-15.md. Tambahan berbayar 18 report dari 10 program, 12 HackerOne dan 6 Bugcrowd. Pembanding negatif 15 kasus, 13 HackerOne, 1 Bugcrowd, 1 advisory vendor. Intigriti dan YesWeHack dicari, payout dan alasan triager resminya tidak terbaca, jadi tidak dihitung.
 
-Hitungan kelas sesudah perdalaman adalah 18 report kartu awal, 18 report berbayar tambahan, dan report cadangan yang sebagian berbayar, total fondasi berbayar kelas ini masuk rentang 30 sampai 50. Pembanding negatif 15 kasus memenuhi rentang 10 sampai 15.
+Hitungan unik terbukti berbayar kelas ini sesudah audit status bayar adalah 30 report persis. Rinciannya 8 report kartu awal yang terbukti bayar dari 18 report kartu awal, 18 report riset tambahan yang semuanya terbukti bayar dengan 14 nominal jelas dan 4 dibayar nominal tidak terbaca, serta 4 report cadangan lemah yang terbukti bayar, yaitu Vercel, Nextcloud bot, WordPress o2, dan HackerOne Confluence. Sepuluh report kartu awal berstatus tidak terbukti bayar tidak ikut hitungan berbayar. Pembanding negatif 15 kasus memenuhi rentang 10 sampai 15.
 
-### Kartu 4. Revocation atau setting owner tidak ditegakkan di relasi lama dan jalur integrasi
+### Pola cadangan 4. Revocation atau setting owner tidak ditegakkan di relasi lama dan jalur integrasi
 
-Bukti minimal 4 report independen. Vercel token kolaborator dicabut lalu hidup lagi, Nextcloud mantan anggota memposting lewat bot, Shopify staff tetap mengakses customer sesudah removal dengan payout 1.600 dolar AS di HackerOne, Trello integrasi Slack menembus invite only workspace dengan payout 1.200 dolar AS di Bugcrowd. URL dan rincian ada di file riset dan cadangan.
+Status pola cadangan, bukan kartu kuat. Bukti baru 4 report independen, di bawah syarat kartu kuat minimal 5 report.
+
+Report yang dibaca:
+
+1. Vercel, status bayar dibayar nominal tersembunyi. Token kolaborator yang sudah dicabut awalnya ditolak, lalu bekerja lagi setelah kolaborator aktif lain berinteraksi dengan toolbar. https://bugbounty.wiki/r/vercel-revoked-deployment-collaborator-regains-access-to-private-comments-aft
+2. Nextcloud TaskProcessing, status bayar nominal jelas 150 dolar AS menurut daftar program. Mantan anggota percakapan bisa membuat bot tepercaya memposting ke percakapan yang sudah tidak bisa ia masuki. https://bugbounty.wiki/r/nextcloud-taskprocessing-callback-authorization-bypass-allows-ex-members-to-post
+3. Shopify, status bayar nominal jelas 1.600 dolar AS di HackerOne. Staff terbatas tetap mengakses dan mengubah data customer sesudah customer dikeluarkan dari company. https://hackerone.com/reports/2855610
+4. Trello, status bayar nominal jelas 1.200 dolar AS di Bugcrowd. Integrasi Slack menembus invite only workspace karena callback joinTeam tidak mengecek setting owner. https://bugcrowd.com/disclosures/9f625aae-cc37-4b06-9552-d049c2a5c1b9/privilege-escalation-vulnerability-a-non-workspace-member-can-self-join-other-users-trello-workspace-through-slack-integration-even-when-self-join-is-diabled-by-owner
 
 Root cause pencabutan dicatat di permukaan utama, relasi historis, callback, dan sinkronisasi tidak membaca ulang hak saat aksi terjadi. Bukti berbayar adalah akses sesudah pencabutan benar benar membaca atau mengubah data, bukan sekadar objek lama masih terlihat. Batas negatifnya akses lama yang memang tidak dijanjikan dicabut oleh setting baru, contoh follower lama X yang berakhir Informative.
 
-### Kartu 5. Parameter dari client mengendalikan filter, tipe objek, atau path yang seharusnya ditentukan server
+### Pola cadangan 5. Parameter dari client mengendalikan filter, tipe objek, atau path yang seharusnya ditentukan server
 
-Bukti minimal 4 report independen. WordPress o2 queryVars membuka draft trash, Nextcloud Mail autocomplete melewati batas enumerasi admin dengan payout 250 dolar AS, GitLab Guest membuat test case lewat issue_type dengan payout 650 dolar AS, Asana s3_path ditandatangani server dengan payout 2.500 dolar AS di Bugcrowd.
+Status pola cadangan, bukan kartu kuat. Bukti baru 4 report independen, di bawah syarat kartu kuat minimal 5 report.
+
+Report yang dibaca:
+
+1. WordPress o2, status bayar dibayar nominal tersembunyi. Endpoint polling anonim menerima queryVars dari pemanggil dan mengembalikan isi draft yang sudah dibuang. https://bugbounty.wiki/r/wordpress-unauthenticated-disclosure-of-trashed-draft-post-content-via-o2-read-a
+2. Nextcloud Mail, status bayar nominal jelas 250 dolar AS di HackerOne. Autocomplete melewati batas enumerasi admin yang membatasi pencarian hanya segrup atau exact match. https://hackerone.com/reports/3617729
+3. GitLab, status bayar nominal jelas 650 dolar AS di HackerOne. Guest membuat test case lewat parameter issue_type walau role minimumnya Reporter. https://hackerone.com/reports/1113289
+4. Asana, status bayar nominal jelas 2.500 dolar AS di Bugcrowd. Parameter s3_path diisi path arbitrer lalu ditandatangani server jadi presigned URL. https://bugcrowd.com/disclosures/5399313d-b86d-4965-9c32-dbf77660d4ea/user-data-from-the-asana-s3-bucket-can-be-leaked-via-presigned-url-and-osint
 
 Root cause parameter pencarian, tipe, dan path diterima tanpa allowlist sempit. Bukti berbayar adalah hasil akhir melewati filter admin, role minimum, atau kepemilikan file. Batas negatifnya parameter yang hanya mengembalikan identifier publik atau data publik, contoh enumerasi username WordPress yang berakhir Not Applicable.
 
-### Kartu 6. Integrasi publik atau app internal menembus batas ke sistem internal
+### Pola cadangan 6. Integrasi publik atau app internal menembus batas ke sistem internal
 
-Bukti minimal 4 report independen. HackerOne Confluence internal terbuka lewat sistem support dengan payout 12.500 dolar AS, Trello Slack callback menembus invite only, Atlassian JSM widget reinstall mengambil OAuth token dengan payout 10.000 dolar AS di Bugcrowd, Shopify endpoint internal anonim membaca Zendesk ticket dengan payout 5.000 dolar AS.
+Status pola cadangan, bukan kartu kuat. Bukti baru 4 report independen, di bawah syarat kartu kuat minimal 5 report. Report Trello di pola ini sama dengan report Trello di pola cadangan 4, jadi tidak dobel hitung di total unik kelas.
+
+Report yang dibaca:
+
+1. HackerOne Confluence, status bayar nominal jelas 12.500 dolar AS. Miskonfigurasi sistem support memberi pihak luar akses baca dan ubah terbatas ke dokumentasi internal. https://bugbounty.wiki/r/security-internal-access-to-hackerone-confluence-docs
+2. Trello, status bayar nominal jelas 1.200 dolar AS di Bugcrowd. Integrasi Slack menembus invite only workspace karena callback joinTeam tidak mengecek setting owner. https://bugcrowd.com/disclosures/9f625aae-cc37-4b06-9552-d049c2a5c1b9/privilege-escalation-vulnerability-a-non-workspace-member-can-self-join-other-users-trello-workspace-through-slack-integration-even-when-self-join-is-diabled-by-owner
+3. Atlassian Jira Service Management, status bayar nominal jelas 10.000 dolar AS di Bugcrowd. Reinstall widget app internal mengambil OAuth token karena qsh claim JWT tidak divalidasi. https://bugcrowd.com/disclosures/be80097a-2ec4-41b2-979c-61a75a81313d/malicious-reinstallation-of-jsm-widget-app-installed-by-default-in-jsm-allows-extracting-private-oauth-tokens-and-user-data
+4. Shopify, status bayar nominal jelas 5.000 dolar AS di HackerOne. Endpoint internal anonim membaca Zendesk ticket sesudah endpoint GraphQL internal ketemu dari JavaScript sebelum redirect login. https://hackerone.com/reports/397130
 
 Root cause kredensial integrasi, callback, dan endpoint app internal dipercaya tanpa cek setting, claim, atau keanggotaan yang sama dengan permukaan utama. Bukti berbayar adalah data internal, token, atau keanggotaan workspace benar benar diperoleh. Batas negatifnya integrasi yang datanya memang publik atau bersama secara desain.
 
