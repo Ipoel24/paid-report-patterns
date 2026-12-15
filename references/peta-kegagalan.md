@@ -1,6 +1,6 @@
 # Peta kegagalan lama ke langkah workflow
 
-Peta ini retrospektif. Workflow disusun dari kegagalan di bawah, jadi kecocokan peta ini bukan bukti workflow berhasil. Bukti hanya datang dari kasus baru yang jawabannya disembunyikan dan dari kontrol positif. Sumber log, learning/2026-11-27-rejection-failure-analysis.md, indeks learning, dan catatan status laporan di memori.
+Peta ini retrospektif, workflow disusun dari kegagalan di bawah. Sumber log, learning/2026-11-27-rejection-failure-analysis.md, indeks learning, dan catatan status laporan di memori.
 
 ## Superset BUG-3 Not Applicable
 
