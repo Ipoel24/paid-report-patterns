@@ -47,7 +47,11 @@ def match_scope(target, patterns):
             continue
         if "*" in pattern and not pattern.startswith("*."):
             continue
-        if " " in pattern or ("." not in pattern and pattern != "localhost"):
+        if " " in pattern:
+            continue
+        host_part = pattern[2:] if pattern.startswith("*.") else pattern
+        host_part = host_part.split("/")[0].split(":")[0]
+        if "." not in host_part and host_part != "localhost":
             continue
         wildcard = pattern.startswith("*.") 
         clean = pattern[2:] if wildcard else pattern

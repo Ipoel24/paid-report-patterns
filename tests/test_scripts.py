@@ -185,3 +185,18 @@ class HermesRegressionTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, str(surface) + result.stdout + result.stderr)
             data = json.loads(result.stdout)
             self.assertEqual(data["routes"][0]["class"], expected, surface)
+
+
+class LocalhostPortTests(unittest.TestCase):
+    def test_scope_localhost_with_port_pattern(self):
+        with tempfile.TemporaryDirectory() as folder:
+            scope = Path(folder) / "scope.txt"
+            scope.write_text("localhost:8068\n", encoding="utf-8")
+            result = run(
+                "scripts/scope_gate.py", "--program", "Mattermost",
+                "--target", "localhost:8068",
+                "--scope-file", str(scope), "--fee", "0", "--payout-max", "1000",
+                "--fee-source", "https://example.com/program", "--kyc", "free",
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("PASS", result.stdout)
